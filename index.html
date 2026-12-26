@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>李安傑律師 ｜ ANGELO LEE, ATTORNEY AT LAW</title>
-  <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入 Google Fonts：Noto Serif TC (思源宋體) 與 Noto Sans TC (思源黑體) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -16,13 +14,13 @@
       theme: {
         extend: {
           colors: {
-            paper: '#FAF9F6',       /* 極淺暖灰白背景 */
-            surface: '#FFFFFF',     /* 純白卡片/區塊 */
-            borderline: '#E5E2DC',  /* 極細暖灰邊框 */
-            ink: '#222222',         /* 主文字深炭灰 */
-            muted: '#6B6863',       /* 次要文字霧灰 */
-            accent: '#5C5346',      /* 克制的古銅褐/深橄欖灰重點色 */
-            stonebg: '#F2EFEA',     /* 清水模淡暖灰點綴底色 */
+            paper: '#FAF9F6',
+            surface: '#FFFFFF',
+            borderline: '#E5E2DC',
+            ink: '#222222',
+            muted: '#6B6863',
+            accent: '#5C5346',
+            stonebg: '#F2EFEA',
           },
           fontFamily: {
             serif: ['"Noto Serif TC"', 'serif'],
@@ -38,7 +36,6 @@
   </script>
 
   <style>
-    /* 全域極簡質感設定 */
     body {
       background-color: #FAF9F6;
       color: #222222;
@@ -46,8 +43,6 @@
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
-
-    /* 建築光影微妙漸層動畫 */
     @keyframes shadowShift {
       0%, 100% { transform: translateX(0) skewX(-12deg); opacity: 0.45; }
       50% { transform: translateX(10px) skewX(-12deg); opacity: 0.6; }
@@ -55,56 +50,34 @@
     .light-beam {
       animation: shadowShift 12s ease-in-out infinite;
     }
-
-    /* 文章閱讀區優雅的捲軸 */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FAF9F6;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #D8D4CC;
-      border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #B8B2A7;
-    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF9F6; }
+    ::-webkit-scrollbar-thumb { background: #D8D4CC; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B8B2A7; }
   </style>
 </head>
 <body class="bg-paper text-ink selection:bg-accent/15 selection:text-ink">
 
-  <!-- 頂部固定極簡導覽列 -->
   <header class="sticky top-0 z-40 w-full bg-paper/90 backdrop-blur-md border-b border-borderline">
     <div class="max-w-6xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-      <!-- 左側品牌識別 -->
       <a href="#top" class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-3 group">
         <span class="font-serif text-lg md:text-xl tracking-wideish text-ink font-medium">李安傑律師</span>
         <span class="hidden sm:inline text-borderline font-light">｜</span>
         <span class="text-[11px] md:text-xs tracking-architect text-muted uppercase">ANGELO LEE, ATTORNEY AT LAW</span>
       </a>
 
-      <!-- 右側導覽連結 -->
       <nav class="flex items-center gap-5 md:gap-8 text-xs md:text-sm tracking-wideish text-muted">
         <a href="#about" class="hover:text-ink transition-colors py-1">關於</a>
         <a href="#cases" class="hover:text-ink transition-colors py-1">勝訴實績</a>
         <a href="#essays" class="hover:text-ink transition-colors py-1">法律觀點</a>
         <a href="#contact" class="hover:text-ink transition-colors py-1">聯絡諮詢</a>
-        <button id="openEditorTop" type="button" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-1.5 border border-borderline text-xs text-accent hover:bg-stonebg transition-colors rounded-sm">
-          <span>＋ 新增文章 / 判決</span>
-        </button>
       </nav>
     </div>
   </header>
 
-  <!-- 主要內容容器 -->
   <main id="top" class="max-w-6xl mx-auto px-6 md:px-10">
-
-    <!-- 1. 首頁 Hero 區塊：清水模留白與建築光影 -->
     <section class="py-16 md:py-28 border-b border-borderline">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <!-- 左側大面積文字留白 -->
         <div class="lg:col-span-7 space-y-8">
           <div class="flex items-center gap-3 text-xs tracking-architect text-accent uppercase">
             <span class="w-8 h-[1px] bg-accent/60"></span>
@@ -131,38 +104,28 @@
           </div>
         </div>
 
-        <!-- 右側極簡幾何與清水模光影比例圖（純 CSS/SVG 繪製，無外部圖片依賴） -->
         <div class="lg:col-span-5">
           <div class="relative aspect-[4/5] w-full max-w-sm mx-auto lg:ml-auto bg-[#EFECE6] border border-borderline overflow-hidden">
-            <!-- 清水模牆面分模線與孔洞意象 -->
             <svg viewBox="0 0 400 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="極簡建築光影意象">
-              <!-- 背景暖灰層 -->
               <rect width="400" height="500" fill="#F0EDE7" />
-              <!-- 建築結構陰影塊 -->
               <rect x="0" y="0" width="150" height="500" fill="#E6E2DA" />
               <rect x="260" y="60" width="140" height="440" fill="#E8E4DC" />
-              <!-- 細線分模 -->
               <line x1="0" y1="166" x2="400" y2="166" stroke="#DCD8CF" stroke-width="1" />
               <line x1="0" y1="332" x2="400" y2="332" stroke="#DCD8CF" stroke-width="1" />
               <line x1="150" y1="0" x2="150" y2="500" stroke="#DCD8CF" stroke-width="1" />
               <line x1="260" y1="0" x2="260" y2="500" stroke="#DCD8CF" stroke-width="1" />
-              <!-- 清水模模板拉桿孔 -->
               <circle cx="45" cy="83" r="2.2" fill="#C9C3B8" />
               <circle cx="120" cy="83" r="2.2" fill="#C9C3B8" />
               <circle cx="45" cy="249" r="2.2" fill="#C9C3B8" />
               <circle cx="120" cy="249" r="2.2" fill="#C9C3B8" />
               <circle cx="45" cy="415" r="2.2" fill="#C9C3B8" />
               <circle cx="120" cy="415" r="2.2" fill="#C9C3B8" />
-              <!-- 留白方框與斜向日光 -->
               <rect x="190" y="105" width="140" height="210" fill="#FAF9F6" stroke="#DCD8CF" stroke-width="1" />
               <polygon points="190,105 330,105 260,315 190,315" fill="#EFECE6" opacity="0.55" />
-              <!-- 細長垂直線象徵天平與秩序 -->
               <line x1="260" y1="140" x2="260" y2="280" stroke="#5C5346" stroke-width="0.8" opacity="0.7" />
               <line x1="225" y1="190" x2="295" y2="190" stroke="#5C5346" stroke-width="0.8" opacity="0.7" />
             </svg>
-            <!-- 緩慢移動的微光帶 -->
             <div class="light-beam pointer-events-none absolute inset-y-0 left-1/4 w-24 bg-white/35"></div>
-            <!-- 角落極簡註記 -->
             <div class="absolute bottom-5 left-5 right-5 flex justify-between items-center text-[10px] tracking-architect text-muted uppercase">
               <span>FIG. 01 — ORDER</span>
               <span>SPACE &amp; LAW</span>
@@ -172,7 +135,6 @@
       </div>
     </section>
 
-    <!-- 2. 「勝訴實績與判決解析」區塊（美術館目錄索引風格） -->
     <section id="cases" class="py-20 md:py-28 border-b border-borderline">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="space-y-3">
@@ -181,7 +143,6 @@
           <p class="text-sm text-muted font-light">所有案例皆已完成去識別化處理，點擊任一條目即可閱讀完整訴訟策略與法院見解。</p>
         </div>
 
-        <!-- 案件類型篩選標籤 -->
         <div id="caseFilterGroup" class="flex flex-wrap gap-2">
           <button data-filter="全部" class="filter-btn active px-3.5 py-1.5 text-xs tracking-wideish border border-ink bg-ink text-surface rounded-sm transition-colors">全部</button>
           <button data-filter="民事侵權" class="filter-btn px-3.5 py-1.5 text-xs tracking-wideish border border-borderline bg-surface text-muted hover:text-ink hover:border-ink/40 rounded-sm transition-colors">民事侵權</button>
@@ -190,39 +151,25 @@
         </div>
       </div>
 
-      <!-- 列表表頭（桌面版顯示） -->
       <div class="hidden md:grid grid-cols-12 gap-6 pb-3 border-b border-ink/20 text-[11px] tracking-architect text-muted uppercase">
         <div class="col-span-2">年度 / 類別</div>
         <div class="col-span-7">案件標題與摘要</div>
         <div class="col-span-3 text-right">辦理結果</div>
       </div>
 
-      <!-- 勝訴判決動態列表容器 -->
-      <div id="caseListContainer" class="divide-y divide-borderline border-b border-borderline">
-        <!-- 由 JavaScript 渲染 -->
-      </div>
+      <div id="caseListContainer" class="divide-y divide-borderline border-b border-borderline"></div>
     </section>
 
-    <!-- 3. 「法律觀點」文章區塊 -->
     <section id="essays" class="py-20 md:py-28 border-b border-borderline">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-        <div class="space-y-3">
-          <p class="text-xs tracking-architect text-accent uppercase">Legal Perspectives · 02</p>
-          <h2 class="font-serif text-2xl md:text-3xl tracking-wide text-ink font-normal">法律觀點與隨筆</h2>
-          <p class="text-sm text-muted font-light">從日常實務出發，探討契約細節、程序正義與風險預防。</p>
-        </div>
-        <button id="openEditorMid" type="button" class="self-start md:self-auto inline-flex items-center gap-1.5 px-4 py-2 border border-borderline bg-surface text-xs tracking-wideish text-accent hover:bg-stonebg transition-colors rounded-sm">
-          <span>＋ 新增文章 / 判決</span>
-        </button>
+      <div class="space-y-3 mb-12">
+        <p class="text-xs tracking-architect text-accent uppercase">Legal Perspectives · 02</p>
+        <h2 class="font-serif text-2xl md:text-3xl tracking-wide text-ink font-normal">法律觀點與隨筆</h2>
+        <p class="text-sm text-muted font-light">從日常實務出發，探討契約細節、程序正義與風險預防。</p>
       </div>
 
-      <!-- 雙欄極簡卡片式文章索引 -->
-      <div id="essayListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- 由 JavaScript 渲染 -->
-      </div>
+      <div id="essayListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
     </section>
 
-    <!-- 4. 「關於律師」與「聯絡諮詢」區塊 -->
     <section id="about" class="py-20 md:py-28 border-b border-borderline">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         <div class="lg:col-span-4 space-y-3">
@@ -236,12 +183,8 @@
             「好的訴訟策略，不在於聲量大小，而在於能否在紛亂的事實中，為法官勾勒出一條清晰且無法推翻的邏輯路徑。」
           </p>
           <div class="space-y-4 text-sm md:text-base leading-[1.9] text-muted font-light">
-            <p>
-              長期執業於桃園與雙北地區，擅長處理各類民事財產糾紛、侵權損害賠償、契約與消費爭議，以及刑事偵查辯護與告訴代理。
-            </p>
-            <p>
-              面對案件時，重視前期的事實還原與證據盤點，協助當事人在訴訟啟動前即能冷靜評估風險、成本與預期結果，避免盲目興訟或錯失關鍵防禦時機。
-            </p>
+            <p>長期執業於桃園與雙北地區，擅長處理各類民事財產糾紛、侵權損害賠償、契約與消費爭議，以及刑事偵查辯護與告訴代理。</p>
+            <p>面對案件時，重視前期的事實還原與證據盤點，協助當事人在訴訟啟動前即能冷靜評估風險、成本與預期結果，避免盲目興訟或錯失關鍵防禦時機。</p>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-borderline">
@@ -265,7 +208,6 @@
       </div>
     </section>
 
-    <!-- 聯絡與諮詢（仿美術館參觀須知極簡排版） -->
     <section id="contact" class="py-20 md:py-28">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         <div class="lg:col-span-4 space-y-3">
@@ -309,10 +251,8 @@
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- 頁尾 -->
   <footer class="border-t border-borderline bg-paper py-12">
     <div class="max-w-6xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
       <div class="space-y-1.5">
@@ -320,231 +260,29 @@
         <p class="text-xs text-muted font-light">本網站所載案例解析與文章僅供一般法律知識參考，不構成正式法律意見。個案結果因事實與證據而異。</p>
       </div>
       <div class="flex items-center gap-4 text-xs text-muted">
-        <button id="openEditorFooter" type="button" class="underline underline-offset-4 hover:text-ink transition-colors">＋ 新增文章 / 判決</button>
         <span>© 2026</span>
       </div>
     </div>
   </footer>
 
-  <!-- 閱讀文章 / 判決解析 全螢幕極簡 Modal -->
   <div id="readerModal" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-0 md:p-6">
     <div class="bg-paper w-full max-w-3xl h-full md:h-[90vh] flex flex-col border border-borderline shadow-sm rounded-none md:rounded-sm overflow-hidden">
-      <!-- Modal 頂部列 -->
       <div class="flex items-center justify-between px-6 md:px-10 py-4 bg-surface border-b border-borderline">
         <span id="readerMetaLabel" class="text-[11px] tracking-architect text-accent uppercase">CASE ANALYSIS</span>
         <button id="closeReaderBtn" type="button" class="text-xs tracking-wideish text-muted hover:text-ink px-2 py-1 border border-borderline rounded-sm transition-colors">
           關閉 ✕
         </button>
       </div>
-      <!-- Modal 可捲動內容區 -->
-      <div id="readerContent" class="flex-1 overflow-y-auto px-6 md:px-12 py-8 md:py-12 space-y-8">
-        <!-- 由 JavaScript 動態填入 -->
-      </div>
+      <div id="readerContent" class="flex-1 overflow-y-auto px-6 md:px-12 py-8 md:py-12 space-y-8"></div>
     </div>
   </div>
 
-  <!-- 「新增文章 / 判決」極簡後台表單 Modal (localStorage) -->
-  <div id="editorModal" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-paper w-full max-w-4xl max-h-[92vh] flex flex-col border border-borderline rounded-sm overflow-hidden">
-      <div class="flex items-center justify-between px-6 py-4 bg-surface border-b border-borderline">
-        <span class="font-serif text-base text-ink">新增文章 / 勝訴判決解析</span>
-        <button id="closeEditorBtn" type="button" class="text-xs text-muted hover:text-ink px-2 py-1 border border-borderline rounded-sm">關閉 ✕</button>
-      </div>
-
-      <div class="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12">
-        <!-- 左側表單 -->
-        <form id="newPostForm" class="lg:col-span-8 p-6 md:p-8 space-y-5 border-b lg:border-b-0 lg:border-r border-borderline bg-surface">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-xs text-muted mb-1.5">發布類型</label>
-              <select id="postKind" class="w-full px-3 py-2 text-sm bg-paper border border-borderline rounded-sm focus:outline-none focus:border-accent">
-                <option value="case">勝訴判決解析</option>
-                <option value="essay">法律觀點隨筆</option>
-              </select>
-            </div>
-            <div id="categoryWrap">
-              <label class="block text-xs text-muted mb-1.5">案件類型</label>
-              <select id="postCategory" class="w-full px-3 py-2 text-sm bg-paper border border-borderline rounded-sm focus:outline-none focus:border-accent">
-                <option value="民事侵權">民事侵權</option>
-                <option value="刑事辯護">刑事辯護</option>
-                <option value="契約/消費糾紛">契約/消費糾紛</option>
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs text-muted mb-1.5">標題 *</label>
-            <input id="postTitle" required type="text" placeholder="例：二手屋滲漏水爭議：法院如何認定交屋前既有瑕疵？" class="w-full px-3 py-2 text-sm bg-paper border border-borderline rounded-sm focus:outline-none focus:border-accent" />
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div id="resultWrap">
-              <label class="block text-xs text-muted mb-1.5">辦理結果（勝訴實績用）</label>
-              <input id="postResult" type="text" placeholder="例：駁回原告之訴 / 不起訴處分" class="w-full px-3 py-2 text-sm bg-paper border border-borderline rounded-sm focus:outline-none focus:border-accent" />
-            </div>
-            <div id="issueWrap">
-              <label class="block text-xs text-muted mb-1.5">核心爭點（簡述）</label>
-              <input id="postIssue" type="text" placeholder="例：物之瑕疵擔保責任與除斥期間" class="w-full px-3 py-2 text-sm bg-paper border border-borderline rounded-sm focus:outline-none focus:border-accent" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs text-muted mb-1.5">一句話摘要 *</label>
-            <input id="postSummary" required type="text" placeholder="顯示在目錄列表上的簡短說明" class="w-full px-3 py-2 text-sm bg-paper border border-borderline rounded-sm focus:outline-none focus:border-accent" />
-          </div>
-
-          <div>
-            <label class="block text-xs text-muted mb-1.5">內文（可直接分段撰寫） *</label>
-            <textarea id="postBody" required rows="5" placeholder="請輸入案件背景、策略分析、法院見解或文章觀點..." class="w-full px-3 py-2 text-sm bg-paper border border-borderline rounded-sm focus:outline-none focus:border-accent leading-relaxed"></textarea>
-          </div>
-
-          <div class="pt-2 flex items-center justify-end gap-3">
-            <button type="button" id="cancelEditorBtn" class="px-4 py-2 text-xs text-muted border border-borderline rounded-sm hover:bg-stonebg">取消</button>
-            <button type="submit" class="px-5 py-2 text-xs bg-ink text-surface rounded-sm hover:bg-accent transition-colors">儲存並發布至本機列表</button>
-          </div>
-        </form>
-
-        <!-- 右側：去識別化檢查提醒 -->
-        <aside class="lg:col-span-4 p-6 md:p-8 bg-paper space-y-5">
-          <div class="space-y-1">
-            <p class="text-[11px] tracking-architect text-accent uppercase">Compliance Check</p>
-            <h3 class="font-serif text-base text-ink">發文前去識別化提醒</h3>
-          </div>
-          <p class="text-xs text-muted leading-relaxed">公開發表勝訴判決前，請確認已完成下列隱私去識別化處理：</p>
-          <ul class="space-y-3 text-xs text-ink/90 leading-relaxed">
-            <li class="flex gap-2">
-              <span class="text-accent">01.</span>
-              <span><strong>真實姓名：</strong>當事人、證人改以「甲○○」、「A先生」代稱。</span>
-            </li>
-            <li class="flex gap-2">
-              <span class="text-accent">02.</span>
-              <span><strong>編號資訊：</strong>刪除身分證字號、電話、銀行帳號與車牌號碼。</span>
-            </li>
-            <li class="flex gap-2">
-              <span class="text-accent">03.</span>
-              <span><strong>特定地點：</strong>精確地址改為行政區或「某路段」。</span>
-            </li>
-            <li class="flex gap-2">
-              <span class="text-accent">04.</span>
-              <span><strong>字號反查風險：</strong>若完整判決字號易反查出當事人，建議僅揭露法院層級與年度。</span>
-            </li>
-          </ul>
-          <p class="text-[11px] text-muted pt-3 border-t border-borderline leading-relaxed">
-            註：本頁面新增之文章將儲存在您的瀏覽器 <code class="font-mono">localStorage</code> 中，方便即時體驗編輯與排版效果。
-          </p>
-        </aside>
-      </div>
-    </div>
-  </div>
-
-  <!-- 輕量提示訊息框 (Toast) -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 bg-ink text-surface text-xs tracking-wideish rounded-sm shadow-sm"></div>
 
+  <!-- 載入外部文章資料庫 -->
+  <script src="posts.js"></script>
+
   <script>
-    // =========================================================================
-    // 1. 內建示範資料（已去識別化）
-    // =========================================================================
-    const DEFAULT_CASES = [
-      {
-        id: 'case-1',
-        year: '2026',
-        category: '民事侵權',
-        title: '車禍高額求償抗辯：勞動能力減損與過失比例之實質審查',
-        summary: '原告主張因擦撞導致永久工作能力減損，求償逾 280 萬元；經釐清既往病史與鑑定範圍，最終判決大幅減縮。',
-        result: '判決金額大幅減縮',
-        court: '臺灣某地方法院民事庭',
-        issue: '因果關係認定、勞動能力減損比例及與有過失',
-        background: '當事人甲○○於市區道路變換車道時，與後方機車騎士發生擦撞。對方事後提出高額民事求償，其中包含逾兩百萬元之未來勞動能力減損與高額精神慰撫金，使當事人面臨極大經濟與心理壓力。',
-        issues: [
-          '原告主張之腰椎退化症狀，是否全數與本次車禍具備相當因果關係？',
-          '雙方於事故發生當下之注意義務違反程度與過失比例應如何分配？'
-        ],
-        strategy: '我們先聲請調閱原告事故前三年之健保就醫紀錄，比對診斷證明書時間軸，發現其部分症狀早於事故前即有就診紀錄。接著透過函詢鑑定醫院，要求明確區分「退化性舊傷」與「本次外力加重程度」，並提出行車記錄器逐格分析，主張原告未注意車前狀況亦應負擔相當過失責任。',
-        quote: '「損害賠償之目的在於填補實際所受損害，原告未能證明其既有退化性病變係由本件事故單獨所致，就超出合理醫療評估之勞動能力減損請求，尚難全數准許。」',
-        outcome: '法院採納我方對於因果關係切割及與有過失之主張，最終判決賠償金額由原告請求之 280 餘萬元大幅減縮至約 42 萬元。',
-        takeaway: '發生車禍訴訟時，除了行車記錄器外，若遇高額體傷求償，切勿只爭執過失比例；透過合法程序聲請釐清醫療因果關係與既往病史，往往是決定賠償金額合理性的關鍵。'
-      },
-      {
-        id: 'case-2',
-        year: '2025',
-        category: '契約/消費糾紛',
-        title: '二手屋交屋後嚴重滲漏水：買賣契約「現況交屋」條款之界線',
-        summary: '賣方以契約載明「現況交屋不負保固」為由拒絕賠償，法院最終認定賣方故意隱匿瑕疵仍須負減少價金責任。',
-        result: '判准減少價金全額',
-        court: '臺灣某地方法院民事庭',
-        issue: '現況交屋免責特約之效力與物之瑕疵擔保責任',
-        background: '當事人購買某中古住宅後，於首次梅雨季即發現主臥室與陽台牆面嚴重滲漏水，經防水技師檢視，確認為長期結構性漏水且牆面曾以油漆粉刷掩蓋。賣方則援引買賣契約中「現況交屋、買方確認無誤」條款，拒絕負擔任何修繕費用。',
-        issues: [
-          '契約記載「現況交屋」是否即代表買方拋棄所有物之瑕疵擔保請求權？',
-          '賣方於交屋前短期粉刷掩蓋水痕之行為，是否構成民法上「故意不告知瑕疵」？'
-        ],
-        strategy: '本案關鍵在於時間與證據固定。我們協助當事人委託公正第三方技師進行紅外線檢測與開挖前存證，確認滲水非短期形成；同時調閱前屋主交屋前之社區管委會報修紀錄與油漆施工明細，直接證明賣方明知漏水卻未於不動產說明書中據實揭露。',
-        quote: '「出賣人故意不告知物之瑕疵者，依民法第 366 條規定，免除或限制其瑕疵擔保義務之特約為無效。」',
-        outcome: '法院認定賣方之免責抗辯不成立，判決賣方應返還當事人請求之減少價金與鑑定費用共計 58 萬元。',
-        takeaway: '簽訂「現況交屋」並不等於放棄所有權益。若發現交屋前即存在的隱蔽瑕疵，務必在發現後立即以拍照、錄影及存證信函通知賣方，並留意民法六個月的權利行使期間。'
-      },
-      {
-        id: 'case-3',
-        year: '2025',
-        category: '刑事辯護',
-        title: '商業投資款項糾紛遭告詐欺：還原磋商歷程爭取不起訴處分',
-        summary: '合夥經營不善引發刑事詐欺告訴，透過完整金流與對話紀錄區分「民事債務糾紛」與「刑事詐欺犯意」。',
-        result: '檢察官不起訴處分',
-        court: '臺灣某地方檢察署',
-        issue: '不法所有意圖與施用詐術之構成要件該當性',
-        background: '當事人為小型設計工作室負責人，因擴張業務向友人借款與募資。後因市場景氣變動導致專案虧損無法如期返還全額款項，友人遂轉而提出刑事詐欺告訴，企圖以刑逼民。',
-        issues: [
-          '當事人於收取款項時，是否具備「自始無意履約或欺騙」之詐欺故意？',
-          '後續無法全額清償，屬於經營失敗之民事風險，抑或刑事犯罪？'
-        ],
-        strategy: '我們完整整理雙方長達一年半之通訊軟體對話、專案進度報表、供應商發票及工作室真實營運支出憑證，建立清晰的「資金流向對照表」。證明款項確實全數投入該專案執行，並非轉作個人揮霍，且當事人於資金吃緊時仍主動提出分期還款計畫。',
-        quote: '「債務人嗣後因經營環境變遷致無法履行清償義務，尚屬民事債務不履行範疇，難以單憑未如期還款之結果，遽推認被告自始即具有詐欺之不法所有意圖。」',
-        outcome: '地檢署採納辯護意旨，認定罪嫌不足，最終為當事人爭取到不起訴處分。',
-        takeaway: '商業往來或合夥投資一旦破局，最忌情緒化失聯。妥善保留每一筆金流憑證、進度回報與溝通紀錄，是區分「民事違約」與「刑事責任」最強而有力的護身符。'
-      }
-    ];
-
-    const DEFAULT_ESSAYS = [
-      {
-        id: 'essay-1',
-        date: '2026.11',
-        tag: '契約與程序',
-        title: '判決書裡的關鍵細節：為什麼「催告期間」常決定勝負？',
-        summary: '許多契約糾紛在實體事實上佔盡優勢，卻在解除契約前少了一個合乎比例的催告步驟，導致訴訟結果逆轉。',
-        content: `在檢視各類民事契約解除的案件時，當事人最常有的疑問是：「對方明明已經違約拖延很久了，我直接寄信說解除契約，為什麼法官說解約不合法？」
-
-答案往往藏在法律對「催告程序」與「相當期限」的要求裡。
-
-在法律設計上，解除契約是一種非常強烈的手段，它會讓雙方回到契約彷彿沒有發生過的狀態。因此，除非是法律明文規定或契約特別約定「不待催告即得解除」的情況，原則上守約的一方仍須先給對方一個「合理且明確的最後補救期限」。
-
-實務上常見的兩個失誤：
-1. 只寫「請盡快改善」，卻沒有寫出具體日期或天數（例如：文到七日內）。
-2. 給予的期限明顯過短（例如：要求對方在兩天內完成耗時兩週的裝潢修繕）。
-
-在紛擾的爭議中，冷靜地完成合法的催告通知，往往比情緒性的指責更能為自己在法庭上守住關鍵的防線。`
-      },
-      {
-        id: 'essay-2',
-        date: '2026.09',
-        tag: '日常法律預防',
-        title: '一般人收到存證信函後，最容易犯的三個錯誤',
-        summary: '存證信函本身沒有強制執行力，但它是一場潛在訴訟的開端。回應的方式與語氣，決定了你是否提前交出不利證據。',
-        content: `信箱裡出現一封厚實的「郵局存證信函」，多數人的第一反應不是恐慌，就是想立刻寫一封長達五頁的信去反駁對方。但在實務上，這往往是風險最高的時候。
-
-以下是當事人收到存證信函後最常見的三個錯誤：
-
-一、拒收或置之不理
-拒收並不會讓法律效果消失。依民法規定，只要通知達到相對人的支配範圍（例如郵差已投遞招領通知），在許多情況下仍會被認定為合法送達。置之不理反而會讓你錯過回應與時效抗辯的時機。
-
-二、寫太多、說太滿
-沒有經過法律檢視的回函，常常在情緒激動下寫出「我雖然有遲延，但那是因為……」這類無意間承認己方瑕疵的語句，這些文字未來都會成為對方呈堂的有利證據。
-
-三、直接認定「這就是法院傳票」
-存證信函只是郵局幫忙證明「寄件人說了這些話、對方收到了」，它既不是判決，也不是強制執行命令。收到後先拍下信封（保留郵戳日期）與內文，冷靜評估是否需要委請律師研擬回覆策略，才是穩健的做法。`
-      }
-    ];
-
-    // 從 localStorage 載入或使用預設資料
     const STORAGE_KEY_CASES = 'angelolee_cases_v1';
     const STORAGE_KEY_ESSAYS = 'angelolee_essays_v1';
 
@@ -552,28 +290,29 @@
     let essaysData = [];
     let activeFilter = '全部';
 
+    function mergeById(primary, secondary) {
+      const seen = new Set(primary.map(item => item.id));
+      return [...primary, ...secondary.filter(item => !seen.has(item.id))];
+    }
+
     function loadData() {
+      const remoteCases = Array.isArray(window.POSTS_DATA?.cases) ? window.POSTS_DATA.cases : [];
+      const remoteEssays = Array.isArray(window.POSTS_DATA?.essays) ? window.POSTS_DATA.essays : [];
+
+      let localCases = [];
+      let localEssays = [];
       try {
-        const savedCases = localStorage.getItem(STORAGE_KEY_CASES);
-        const savedEssays = localStorage.getItem(STORAGE_KEY_ESSAYS);
-        casesData = savedCases ? JSON.parse(savedCases) : [...DEFAULT_CASES];
-        essaysData = savedEssays ? JSON.parse(savedEssays) : [...DEFAULT_ESSAYS];
+        localCases = JSON.parse(localStorage.getItem(STORAGE_KEY_CASES) || '[]');
+        localEssays = JSON.parse(localStorage.getItem(STORAGE_KEY_ESSAYS) || '[]');
       } catch (e) {
-        casesData = [...DEFAULT_CASES];
-        essaysData = [...DEFAULT_ESSAYS];
+        localCases = [];
+        localEssays = [];
       }
+
+      casesData = mergeById(remoteCases, localCases);
+      essaysData = mergeById(remoteEssays, localEssays);
     }
 
-    function saveData() {
-      try {
-        localStorage.setItem(STORAGE_KEY_CASES, JSON.stringify(casesData));
-        localStorage.setItem(STORAGE_KEY_ESSAYS, JSON.stringify(essaysData));
-      } catch (e) {
-        showToast('無法儲存至本機儲存空間');
-      }
-    }
-
-    // 輕量提示框
     function showToast(msg) {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
@@ -581,9 +320,6 @@
       setTimeout(() => toast.classList.add('hidden'), 2400);
     }
 
-    // =========================================================================
-    // 2. 渲染勝訴實績列表與法律觀點列表
-    // =========================================================================
     function renderCases() {
       const container = document.getElementById('caseListContainer');
       const filtered = activeFilter === '全部'
@@ -602,17 +338,11 @@
             <span class="px-2 py-0.5 bg-stonebg text-accent tracking-wideish text-[11px] rounded-sm">${item.category}</span>
           </div>
           <div class="md:col-span-7 space-y-2">
-            <h3 class="font-serif text-lg md:text-xl text-ink group-hover:text-accent transition-colors leading-snug">
-              ${item.title}
-            </h3>
-            <p class="text-xs md:text-sm text-muted font-light leading-relaxed">
-              ${item.summary}
-            </p>
+            <h3 class="font-serif text-lg md:text-xl text-ink group-hover:text-accent transition-colors leading-snug">${item.title}</h3>
+            <p class="text-xs md:text-sm text-muted font-light leading-relaxed">${item.summary}</p>
           </div>
           <div class="md:col-span-3 flex md:flex-col md:items-end justify-between md:justify-center gap-2 pt-2 md:pt-0">
-            <span class="text-xs tracking-wideish text-ink border border-borderline bg-surface px-3 py-1 rounded-sm">
-              ${item.result}
-            </span>
+            <span class="text-xs tracking-wideish text-ink border border-borderline bg-surface px-3 py-1 rounded-sm">${item.result}</span>
             <span class="text-[11px] text-muted group-hover:text-ink transition-colors">閱讀解析 →</span>
           </div>
         </article>
@@ -635,12 +365,8 @@
               <span>${item.tag || '法律觀點'}</span>
               <span class="font-mono">${item.date}</span>
             </div>
-            <h3 class="font-serif text-lg md:text-xl text-ink group-hover:text-accent transition-colors leading-snug">
-              ${item.title}
-            </h3>
-            <p class="text-xs md:text-sm text-muted font-light leading-relaxed">
-              ${item.summary}
-            </p>
+            <h3 class="font-serif text-lg md:text-xl text-ink group-hover:text-accent transition-colors leading-snug">${item.title}</h3>
+            <p class="text-xs md:text-sm text-muted font-light leading-relaxed">${item.summary}</p>
           </div>
           <div class="pt-4 border-t border-borderline/70 flex items-center justify-between text-xs text-muted group-hover:text-ink transition-colors">
             <span>閱讀全文</span>
@@ -657,9 +383,6 @@
       });
     }
 
-    // =========================================================================
-    // 3. 閱讀文章 Modal
-    // =========================================================================
     const readerModal = document.getElementById('readerModal');
     const readerContent = document.getElementById('readerContent');
     const readerMetaLabel = document.getElementById('readerMetaLabel');
@@ -680,37 +403,19 @@
             <div><span class="text-muted block mb-0.5 text-[11px] tracking-architect uppercase">核心爭點</span><span class="text-ink">${item.issue || '詳見內文分析'}</span></div>
           </div>
         </header>
-
         <section class="space-y-3">
           <h2 class="font-serif text-lg text-ink">一、案件背景與當事人的困境</h2>
           <p class="text-sm md:text-base text-ink/85 leading-[1.9] font-light whitespace-pre-line">${item.background}</p>
         </section>
-
-        ${item.issues ? `
-        <section class="space-y-3">
-          <h2 class="font-serif text-lg text-ink">二、本案的核心法律爭點</h2>
-          ${issuesHtml}
-        </section>` : ''}
-
-        ${item.strategy ? `
-        <section class="space-y-3">
-          <h2 class="font-serif text-lg text-ink">三、律師的訴訟策略與攻防重點</h2>
-          <p class="text-sm md:text-base text-ink/85 leading-[1.9] font-light whitespace-pre-line">${item.strategy}</p>
-        </section>` : ''}
-
+        ${item.issues ? `<section class="space-y-3"><h2 class="font-serif text-lg text-ink">二、本案的核心法律爭點</h2>${issuesHtml}</section>` : ''}
+        ${item.strategy ? `<section class="space-y-3"><h2 class="font-serif text-lg text-ink">三、律師的訴訟策略與攻防重點</h2><p class="text-sm md:text-base text-ink/85 leading-[1.9] font-light whitespace-pre-line">${item.strategy}</p></section>` : ''}
         ${item.quote || item.outcome ? `
         <section class="space-y-4">
           <h2 class="font-serif text-lg text-ink">四、法院見解與判決結果</h2>
           ${item.quote ? `<blockquote class="border-l-2 border-accent pl-5 py-1 font-serif text-base md:text-lg text-ink leading-[1.8] bg-surface/60">${item.quote}</blockquote>` : ''}
           ${item.outcome ? `<p class="text-sm md:text-base text-ink/85 leading-[1.9] font-light">${item.outcome}</p>` : ''}
         </section>` : ''}
-
-        ${item.takeaway ? `
-        <section class="space-y-3 bg-stonebg/60 p-6 border border-borderline rounded-sm">
-          <h2 class="font-serif text-base text-ink">五、給讀者的實務提醒（Takeaway）</h2>
-          <p class="text-sm text-ink/85 leading-[1.85] font-light">${item.takeaway}</p>
-        </section>` : ''}
-
+        ${item.takeaway ? `<section class="space-y-3 bg-stonebg/60 p-6 border border-borderline rounded-sm"><h2 class="font-serif text-base text-ink">五、給讀者的實務提醒（Takeaway）</h2><p class="text-sm text-ink/85 leading-[1.85] font-light">${item.takeaway}</p></section>` : ''}
         <footer class="pt-8 border-t border-borderline text-xs text-muted leading-relaxed">
           本文為個案判決解析，已進行去識別化處理（姓名、編號與特定識別資訊皆已隱匿或調整）。因每個案件之具體事實與證據完整度皆有差異，法院認定結果亦會有所不同，實際法律問題仍建議攜帶相關資料與律師進行一對一諮詢。
         </footer>
@@ -745,9 +450,6 @@
       if (e.target === readerModal) closeReader();
     });
 
-    // =========================================================================
-    // 4. 篩選按鈕事件
-    // =========================================================================
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.filter;
@@ -761,106 +463,25 @@
       });
     });
 
-    // =========================================================================
-    // 5. 新增文章 / 判決 Editor Modal
-    // =========================================================================
-    const editorModal = document.getElementById('editorModal');
-    const postKindSelect = document.getElementById('postKind');
-    const categoryWrap = document.getElementById('categoryWrap');
-    const resultWrap = document.getElementById('resultWrap');
-    const issueWrap = document.getElementById('issueWrap');
-
-    function openEditor() {
-      editorModal.classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
-    function closeEditor() {
-      editorModal.classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
-
-    ['openEditorTop', 'openEditorMid', 'openEditorFooter'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.addEventListener('click', openEditor);
-    });
-    document.getElementById('closeEditorBtn').addEventListener('click', closeEditor);
-    document.getElementById('cancelEditorBtn').addEventListener('click', closeEditor);
-    editorModal.addEventListener('click', (e) => {
-      if (e.target === editorModal) closeEditor();
-    });
-
-    postKindSelect.addEventListener('change', () => {
-      const isCase = postKindSelect.value === 'case';
-      categoryWrap.classList.toggle('hidden', !isCase);
-      resultWrap.classList.toggle('hidden', !isCase);
-      issueWrap.classList.toggle('hidden', !isCase);
-    });
-
-    document.getElementById('newPostForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const kind = postKindSelect.value;
-      const title = document.getElementById('postTitle').value.trim();
-      const summary = document.getElementById('postSummary').value.trim();
-      const body = document.getElementById('postBody').value.trim();
-
-      if (kind === 'case') {
-        const newCase = {
-          id: 'case-' + Date.now(),
-          year: String(new Date().getFullYear()),
-          category: document.getElementById('postCategory').value,
-          title,
-          summary,
-          result: document.getElementById('postResult').value.trim() || '勝訴 / 達成預期目標',
-          court: '臺灣某地方法院（已去識別化）',
-          issue: document.getElementById('postIssue').value.trim() || '法律爭點分析',
-          background: body,
-          takeaway: '建議遇類似紛爭時保留完整書面與通訊紀錄，並及早諮詢律師評估策略。'
-        };
-        casesData.unshift(newCase);
-        saveData();
-        renderCases();
-        showToast('已新增勝訴判決至列表');
-      } else {
-        const now = new Date();
-        const dateStr = `${now.getFullYear()}.${String(now.getMonth() + 1).padStart(2, '0')}`;
-        const newEssay = {
-          id: 'essay-' + Date.now(),
-          date: dateStr,
-          tag: '法律觀點',
-          title,
-          summary,
-          content: body
-        };
-        essaysData.unshift(newEssay);
-        saveData();
-        renderEssays();
-        showToast('已新增法律觀點文章');
-      }
-
-      e.target.reset();
-      postKindSelect.dispatchEvent(new Event('change'));
-      closeEditor();
-    });
-
-    // =========================================================================
-    // 6. 一鍵複製 Email
-    // =========================================================================
     document.getElementById('copyEmailBtn').addEventListener('click', () => {
       const emailText = document.getElementById('contactEmail').textContent;
-      const textarea = document.createElement('textarea');
-      textarea.value = emailText;
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
+      navigator.clipboard?.writeText(emailText).then(() => {
         showToast('已複製聯絡 Email：' + emailText);
-      } catch (err) {
-        showToast('複製失敗，請手動選取複製');
-      }
-      document.body.removeChild(textarea);
+      }).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = emailText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('已複製聯絡 Email：' + emailText);
+        } catch (err) {
+          showToast('複製失敗，請手動選取複製');
+        }
+        document.body.removeChild(textarea);
+      });
     });
 
-    // 初始化
     window.addEventListener('DOMContentLoaded', () => {
       loadData();
       renderCases();
