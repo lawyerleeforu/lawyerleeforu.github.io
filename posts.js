@@ -4,6 +4,27 @@
 window.POSTS_DATA = {
   cases: [
     {
+      id: 'case',
+      year: '2027',
+      category: 'test糾紛',
+      title: 'test posts.js',
+      summary: 'test posts.js',
+      result: 'test posts.js',
+      court: 'test posts.js',
+      issue: 'test posts.js',
+      background: 'test posts.js',
+      issues: [
+        'test posts.js',
+        'test posts.js'
+      ],
+      strategy: '本案關鍵在於時間與證據固定。我們協助當事人委託公正第三方技師進行紅外線檢測與開挖前存證，確認滲水非短期形成；同時調閱前屋主交屋前之社區管委會報修紀錄與油漆施工明細，直接證明賣方明知漏水卻未於不動產說明書中據實揭露。',
+      quote: '「出賣人故意不告知物之瑕疵者，依民法第 366 條規定，免除或限制其瑕疵擔保義務之特約為無效。」',
+      outcome: '法院認定賣方之免責抗辯不成立，判決賣方應返還當事人請求之減少價金與鑑定費用共計 58 萬元。',
+      takeaway: '簽訂「現況交屋」並不等於放棄所有權益。若發現交屋前即存在的隱蔽瑕疵，務必在發現後立即以拍照、錄影及存證信函通知賣方，並留意民法六個月的權利行使期間。'
+    },
+
+    
+    {
       id: 'case-1',
       year: '2026',
       category: '民事侵權',
