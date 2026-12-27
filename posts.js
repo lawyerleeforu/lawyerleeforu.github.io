@@ -79,6 +79,26 @@ window.POSTS_DATA = {
   ],
   "essays": [
     {
+      "id": "essay-1798349412825",
+      "date": "2026.12.02",
+      "tag": "法律觀點",
+      "title": "觀點5",
+      "summary": "觀點5",
+      "image": "",
+      "imageCaption": "觀點5",
+      "content": "觀點5"
+    },
+    {
+      "id": "essay-1798349360115",
+      "date": "2026.12.01",
+      "tag": "法律觀點",
+      "title": "觀點4",
+      "summary": "觀點4",
+      "image": "",
+      "imageCaption": "",
+      "content": "觀點4"
+    },
+    {
       "id": "essay-1798341623101",
       "date": "加圖test-2026.12",
       "tag": "加圖test-法律觀點",
