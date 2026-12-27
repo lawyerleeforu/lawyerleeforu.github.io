@@ -2,6 +2,24 @@
 window.POSTS_DATA = {
   "cases": [
     {
+      "id": "case-1798350697144",
+      "year": "2026",
+      "category": "民事侵權",
+      "title": "新勝訴判決標題",
+      "summary": "",
+      "image": "",
+      "imageCaption": "",
+      "result": "",
+      "court": "臺灣某地方法院民事庭",
+      "issue": "",
+      "background": "",
+      "issues": [],
+      "strategy": "",
+      "quote": "",
+      "outcome": "",
+      "takeaway": ""
+    },
+    {
       "id": "case-1798349815549",
       "year": "2026",
       "category": "民事侵權",
