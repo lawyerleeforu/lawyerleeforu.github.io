@@ -264,6 +264,9 @@
       </div>
 
       <div id="caseListContainer" class="divide-y divide-borderline border-b border-borderline"></div>
+      <div id="caseToggleWrap" class="mt-6 flex justify-center hidden">
+        <button id="toggleCasesBtn" type="button" class="px-5 py-2.5 text-xs tracking-wideish border border-borderline bg-surface text-ink hover:bg-stonebg rounded-sm transition-colors"></button>
+      </div>
     </section>
 
     <!-- 法律觀點與隨筆 -->
@@ -278,6 +281,9 @@
       </div>
 
       <div id="essayListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+      <div id="essayToggleWrap" class="mt-8 flex justify-center hidden">
+        <button id="toggleEssaysBtn" type="button" class="px-5 py-2.5 text-xs tracking-wideish border border-borderline bg-surface text-ink hover:bg-stonebg rounded-sm transition-colors"></button>
+      </div>
     </section>
 
     <!-- 關於律師 -->
@@ -385,12 +391,15 @@
   <script>
     const STORAGE_KEY_CASES = 'angelolee_cases_v1';
     const STORAGE_KEY_ESSAYS = 'angelolee_essays_v1';
+    const DEFAULT_VISIBLE_LIMIT = 4;
 
     let casesData = [];
     let essaysData = [];
     let activeCaseFilter = '全部';
     let activeEssayFilter = '全部';
     let searchKeyword = '';
+    let showAllCases = false;
+    let showAllEssays = false;
 
     function mergeById(primary, secondary) {
       const seen = new Set(primary.map(item => item.id));
@@ -474,8 +483,9 @@
       dropdown.querySelectorAll('[data-nav-essay]').forEach(btn => {
         btn.addEventListener('click', () => {
           activeEssayFilter = btn.dataset.navEssay;
+          showAllEssays = false;
           buildEssayFilters();
-          renderEssays();
+          refreshAll();
           document.getElementById('essays').scrollIntoView({ behavior: 'smooth' });
         });
       });
@@ -483,15 +493,19 @@
       group.querySelectorAll('.essay-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           activeEssayFilter = btn.dataset.essayFilter;
+          showAllEssays = false;
           buildEssayFilters();
-          renderEssays();
+          refreshAll();
         });
       });
     }
 
     function renderCases() {
       const container = document.getElementById('caseListContainer');
+      const toggleWrap = document.getElementById('caseToggleWrap');
+      const toggleBtn = document.getElementById('toggleCasesBtn');
       const q = searchKeyword.trim().toLowerCase();
+
       const filtered = casesData.filter(c => {
         const catOk = activeCaseFilter === '全部' || c.category === activeCaseFilter;
         return catOk && matchesSearch(c, q);
@@ -499,10 +513,14 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `<div class="py-12 text-center text-sm text-muted">目前找不到符合條件的勝訴案例。</div>`;
+        toggleWrap.classList.add('hidden');
         return 0;
       }
 
-      container.innerHTML = filtered.map(item => `
+      const shouldLimit = !q && activeCaseFilter === '全部' && !showAllCases && filtered.length > DEFAULT_VISIBLE_LIMIT;
+      const visible = shouldLimit ? filtered.slice(0, DEFAULT_VISIBLE_LIMIT) : filtered;
+
+      container.innerHTML = visible.map(item => `
         <a href="post.html?type=case&id=${encodeURIComponent(item.id)}" class="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 py-7 md:py-8 hover:bg-surface/80 px-2 md:px-4 -mx-2 md:-mx-4 transition-colors block">
           <div class="md:col-span-2 flex md:flex-col items-center md:items-start gap-2 md:gap-1 text-xs">
             <span class="font-mono text-muted">${item.year || ''}</span>
@@ -518,12 +536,25 @@
           </div>
         </a>
       `).join('');
+
+      if (!q && activeCaseFilter === '全部' && filtered.length > DEFAULT_VISIBLE_LIMIT) {
+        toggleWrap.classList.remove('hidden');
+        toggleBtn.textContent = showAllCases
+          ? `收合為最新 ${DEFAULT_VISIBLE_LIMIT} 筆`
+          : `展開全部勝訴實績（共 ${filtered.length} 筆）`;
+      } else {
+        toggleWrap.classList.add('hidden');
+      }
+
       return filtered.length;
     }
 
     function renderEssays() {
       const container = document.getElementById('essayListContainer');
+      const toggleWrap = document.getElementById('essayToggleWrap');
+      const toggleBtn = document.getElementById('toggleEssaysBtn');
       const q = searchKeyword.trim().toLowerCase();
+
       const filtered = essaysData.filter(e => {
         const tagOk = activeEssayFilter === '全部' || e.tag === activeEssayFilter;
         return tagOk && matchesSearch(e, q);
@@ -531,10 +562,14 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-muted border border-borderline bg-surface rounded-sm">目前找不到符合條件的法律觀點文章。</div>`;
+        toggleWrap.classList.add('hidden');
         return 0;
       }
 
-      container.innerHTML = filtered.map(item => `
+      const shouldLimit = !q && activeEssayFilter === '全部' && !showAllEssays && filtered.length > DEFAULT_VISIBLE_LIMIT;
+      const visible = shouldLimit ? filtered.slice(0, DEFAULT_VISIBLE_LIMIT) : filtered;
+
+      container.innerHTML = visible.map(item => `
         <a href="post.html?type=essay&id=${encodeURIComponent(item.id)}" class="group bg-surface border border-borderline p-7 md:p-9 hover:border-accent/50 transition-colors flex flex-col justify-between gap-6 rounded-sm">
           <div class="space-y-4">
             <div class="flex items-center justify-between text-[11px] tracking-architect text-muted uppercase">
@@ -550,6 +585,16 @@
           </div>
         </a>
       `).join('');
+
+      if (!q && activeEssayFilter === '全部' && filtered.length > DEFAULT_VISIBLE_LIMIT) {
+        toggleWrap.classList.remove('hidden');
+        toggleBtn.textContent = showAllEssays
+          ? `收合為最新 ${DEFAULT_VISIBLE_LIMIT} 篇`
+          : `展開全部法律觀點（共 ${filtered.length} 篇）`;
+      } else {
+        toggleWrap.classList.add('hidden');
+      }
+
       return filtered.length;
     }
 
@@ -571,10 +616,21 @@
       }
     }
 
+    document.getElementById('toggleCasesBtn').addEventListener('click', () => {
+      showAllCases = !showAllCases;
+      refreshAll();
+    });
+
+    document.getElementById('toggleEssaysBtn').addEventListener('click', () => {
+      showAllEssays = !showAllEssays;
+      refreshAll();
+    });
+
     // 導覽列「勝訴實績」下拉選單事件
     document.querySelectorAll('[data-nav-case]').forEach(btn => {
       btn.addEventListener('click', () => {
         activeCaseFilter = btn.dataset.navCase;
+        showAllCases = false;
         syncCaseFilterButtons();
         refreshAll();
         document.getElementById('cases').scrollIntoView({ behavior: 'smooth' });
@@ -585,6 +641,7 @@
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         activeCaseFilter = btn.dataset.filter;
+        showAllCases = false;
         syncCaseFilterButtons();
         refreshAll();
       });
