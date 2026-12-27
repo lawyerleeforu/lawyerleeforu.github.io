@@ -104,24 +104,83 @@
 </head>
 <body class="bg-paper text-ink selection:bg-accent/15 selection:text-ink">
 
-  <header class="sticky top-0 z-40 w-full bg-paper/90 backdrop-blur-md border-b border-borderline">
-    <div class="max-w-6xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between">
-      <a href="#top" class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-3 group">
+  <!-- 頂部固定導覽列（含下拉分類選單與搜尋按鈕） -->
+  <header class="sticky top-0 z-40 w-full bg-paper/95 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-3 group shrink-0">
         <span class="font-serif text-lg md:text-xl tracking-wideish text-ink font-medium">李安傑律師</span>
         <span class="hidden sm:inline text-borderline font-light">｜</span>
         <span class="text-[11px] md:text-xs tracking-architect text-muted uppercase">ANGELO LEE, ATTORNEY AT LAW</span>
       </a>
 
-      <nav class="flex items-center gap-5 md:gap-8 text-xs md:text-sm tracking-wideish text-muted">
-        <a href="#about" class="hover:text-ink transition-colors py-1">關於</a>
-        <a href="#cases" class="hover:text-ink transition-colors py-1">勝訴實績</a>
-        <a href="#essays" class="hover:text-ink transition-colors py-1">法律觀點</a>
-        <a href="#contact" class="hover:text-ink transition-colors py-1">聯絡諮詢</a>
+      <nav class="flex items-center gap-4 md:gap-7 text-xs md:text-sm tracking-wideish text-muted">
+        <a href="#about" class="hover:text-ink transition-colors py-2 hidden sm:inline">關於</a>
+
+        <!-- 下拉選單：勝訴實績 -->
+        <div class="relative group py-2">
+          <a href="#cases" class="inline-flex items-center gap-1 hover:text-ink transition-colors">
+            <span>勝訴實績</span>
+            <svg class="w-3 h-3 opacity-70 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-44 z-50">
+            <div class="bg-surface border border-borderline rounded-sm shadow-sm py-1.5 text-xs">
+              <button type="button" data-nav-case="全部" class="w-full text-left px-4 py-2 text-ink hover:bg-stonebg transition-colors">全部實績</button>
+              <button type="button" data-nav-case="民事侵權" class="w-full text-left px-4 py-2 text-muted hover:text-ink hover:bg-stonebg transition-colors">民事侵權</button>
+              <button type="button" data-nav-case="刑事辯護" class="w-full text-left px-4 py-2 text-muted hover:text-ink hover:bg-stonebg transition-colors">刑事辯護</button>
+              <button type="button" data-nav-case="契約/消費糾紛" class="w-full text-left px-4 py-2 text-muted hover:text-ink hover:bg-stonebg transition-colors">契約/消費糾紛</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 下拉選單：法律觀點 -->
+        <div class="relative group py-2">
+          <a href="#essays" class="inline-flex items-center gap-1 hover:text-ink transition-colors">
+            <span>法律觀點</span>
+            <svg class="w-3 h-3 opacity-70 transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+            </svg>
+          </a>
+          <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-150 absolute left-0 top-full pt-2 w-44 z-50">
+            <div id="navEssayDropdown" class="bg-surface border border-borderline rounded-sm shadow-sm py-1.5 text-xs">
+              <button type="button" data-nav-essay="全部" class="w-full text-left px-4 py-2 text-ink hover:bg-stonebg transition-colors">全部觀點</button>
+            </div>
+          </div>
+        </div>
+
+        <a href="#contact" class="hover:text-ink transition-colors py-2 hidden md:inline">聯絡諮詢</a>
+
+        <!-- 搜尋放大鏡按鈕 -->
+        <button id="toggleSearchBtn" type="button" aria-label="開啟搜尋" class="p-2 text-muted hover:text-ink border border-transparent hover:border-borderline rounded-sm transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
       </nav>
+    </div>
+
+    <!-- 展開式全站搜尋列 -->
+    <div id="searchBarWrap" class="hidden border-t border-borderline bg-surface">
+      <div class="max-w-6xl mx-auto px-6 md:px-10 py-3.5 flex items-center gap-3">
+        <svg class="w-4 h-4 text-muted shrink-0" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <input id="globalSearchInput" type="search" placeholder="搜尋勝訴實績或法律觀點（例：車禍、漏水、詐欺、催告）..." class="w-full bg-transparent text-sm text-ink placeholder:text-muted/70 focus:outline-none" />
+        <button id="clearSearchBtn" type="button" class="hidden text-xs text-muted hover:text-ink px-2 py-1 border border-borderline rounded-sm shrink-0">清除</button>
+        <button id="closeSearchBtn" type="button" class="text-xs text-muted hover:text-ink px-2 py-1 shrink-0">關閉</button>
+      </div>
     </div>
   </header>
 
   <main id="top" class="max-w-6xl mx-auto px-6 md:px-10">
+    <!-- 搜尋狀態提示條 -->
+    <div id="searchStatusBanner" class="hidden mt-8 px-4 py-3 bg-stonebg border border-borderline rounded-sm flex items-center justify-between text-xs text-ink">
+      <span id="searchStatusText"></span>
+      <button id="bannerClearSearchBtn" type="button" class="underline underline-offset-4 text-accent hover:text-ink">顯示全部內容</button>
+    </div>
+
+    <!-- Hero 區塊 -->
     <section class="py-16 md:py-28 border-b border-borderline">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div class="lg:col-span-7 space-y-8">
@@ -181,12 +240,13 @@
       </div>
     </section>
 
-    <section id="cases" class="py-20 md:py-28 border-b border-borderline">
+    <!-- 勝訴實績與判決解析 -->
+    <section id="cases" class="py-20 md:py-28 border-b border-borderline scroll-mt-20">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
         <div class="space-y-3">
           <p class="text-xs tracking-architect text-accent uppercase">Selected Cases · 01</p>
           <h2 class="font-serif text-2xl md:text-3xl tracking-wide text-ink font-normal">勝訴實績與判決解析</h2>
-          <p class="text-sm text-muted font-light">所有案例皆已完成去識別化處理，點擊任一條目即可閱讀完整訴訟策略與法院見解。</p>
+          <p class="text-sm text-muted font-light">所有案例皆已完成去識別化處理，點擊任一條目即可開啟獨立閱讀頁。</p>
         </div>
 
         <div id="caseFilterGroup" class="flex flex-wrap gap-2">
@@ -206,17 +266,22 @@
       <div id="caseListContainer" class="divide-y divide-borderline border-b border-borderline"></div>
     </section>
 
-    <section id="essays" class="py-20 md:py-28 border-b border-borderline">
-      <div class="space-y-3 mb-12">
-        <p class="text-xs tracking-architect text-accent uppercase">Legal Perspectives · 02</p>
-        <h2 class="font-serif text-2xl md:text-3xl tracking-wide text-ink font-normal">法律觀點與隨筆</h2>
-        <p class="text-sm text-muted font-light">從日常實務出發，探討契約細節、程序正義與風險預防。</p>
+    <!-- 法律觀點與隨筆 -->
+    <section id="essays" class="py-20 md:py-28 border-b border-borderline scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3">
+          <p class="text-xs tracking-architect text-accent uppercase">Legal Perspectives · 02</p>
+          <h2 class="font-serif text-2xl md:text-3xl tracking-wide text-ink font-normal">法律觀點與隨筆</h2>
+          <p class="text-sm text-muted font-light">從日常實務出發，探討契約細節、程序正義與風險預防。</p>
+        </div>
+        <div id="essayFilterGroup" class="flex flex-wrap gap-2"></div>
       </div>
 
       <div id="essayListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
     </section>
 
-    <section id="about" class="py-20 md:py-28 border-b border-borderline">
+    <!-- 關於律師 -->
+    <section id="about" class="py-20 md:py-28 border-b border-borderline scroll-mt-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         <div class="lg:col-span-4 space-y-3">
           <p class="text-xs tracking-architect text-accent uppercase">Profile · 03</p>
@@ -254,7 +319,8 @@
       </div>
     </section>
 
-    <section id="contact" class="py-20 md:py-28">
+    <!-- 聯絡諮詢 -->
+    <section id="contact" class="py-20 md:py-28 scroll-mt-20">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
         <div class="lg:col-span-4 space-y-3">
           <p class="text-xs tracking-architect text-accent uppercase">Consultation · 04</p>
@@ -311,18 +377,6 @@
     </div>
   </footer>
 
-  <div id="readerModal" class="fixed inset-0 z-50 hidden bg-ink/40 backdrop-blur-[2px] flex items-center justify-center p-0 md:p-6">
-    <div class="bg-paper w-full max-w-3xl h-full md:h-[90vh] flex flex-col border border-borderline shadow-sm rounded-none md:rounded-sm overflow-hidden">
-      <div class="flex items-center justify-between px-6 md:px-10 py-4 bg-surface border-b border-borderline">
-        <span id="readerMetaLabel" class="text-[11px] tracking-architect text-accent uppercase">CASE ANALYSIS</span>
-        <button id="closeReaderBtn" type="button" class="text-xs tracking-wideish text-muted hover:text-ink px-2 py-1 border border-borderline rounded-sm transition-colors">
-          關閉 ✕
-        </button>
-      </div>
-      <div id="readerContent" class="flex-1 overflow-y-auto px-6 md:px-12 py-8 md:py-12 space-y-8"></div>
-    </div>
-  </div>
-
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 bg-ink text-surface text-xs tracking-wideish rounded-sm shadow-sm"></div>
 
   <!-- 載入外部文章資料庫 -->
@@ -334,7 +388,9 @@
 
     let casesData = [];
     let essaysData = [];
-    let activeFilter = '全部';
+    let activeCaseFilter = '全部';
+    let activeEssayFilter = '全部';
+    let searchKeyword = '';
 
     function mergeById(primary, secondary) {
       const seen = new Set(primary.map(item => item.id));
@@ -366,164 +422,203 @@
       setTimeout(() => toast.classList.add('hidden'), 2400);
     }
 
-    function renderPostImage(item) {
-      if (!item.image) return '';
-      const caption = item.imageCaption
-        ? `<figcaption class="mt-2 text-xs text-muted font-light">${item.imageCaption}</figcaption>`
-        : '';
-      return `
-        <figure class="my-6 border border-borderline bg-surface p-3 rounded-sm">
-          <img src="${item.image}" alt="${item.title || '文章配圖'}" class="w-full max-h-[460px] object-contain mx-auto" loading="lazy" />
-          ${caption}
-        </figure>
-      `;
+    function matchesSearch(item, q) {
+      if (!q) return true;
+      const hay = [
+        item.title,
+        item.summary,
+        item.category,
+        item.tag,
+        item.result,
+        item.issue,
+        item.court,
+        item.background,
+        item.strategy,
+        item.content
+      ].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(q);
     }
 
-    function renderCases() {
-      const container = document.getElementById('caseListContainer');
-      const filtered = activeFilter === '全部'
-        ? casesData
-        : casesData.filter(c => c.category === activeFilter);
+    function syncCaseFilterButtons() {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        const isActive = b.dataset.filter === activeCaseFilter;
+        b.classList.toggle('bg-ink', isActive);
+        b.classList.toggle('text-surface', isActive);
+        b.classList.toggle('border-ink', isActive);
+        b.classList.toggle('bg-surface', !isActive);
+        b.classList.toggle('text-muted', !isActive);
+        b.classList.toggle('border-borderline', !isActive);
+      });
+    }
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="py-12 text-center text-sm text-muted">目前尚無此類別的公開案例。</div>`;
-        return;
-      }
+    function buildEssayFilters() {
+      const tags = ['全部', ...new Set(essaysData.map(e => e.tag).filter(Boolean))];
+      const dropdown = document.getElementById('navEssayDropdown');
+      const group = document.getElementById('essayFilterGroup');
 
-      container.innerHTML = filtered.map(item => `
-        <article data-case-id="${item.id}" class="case-row group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 py-7 md:py-8 cursor-pointer hover:bg-surface/80 px-2 md:px-4 -mx-2 md:-mx-4 transition-colors">
-          <div class="md:col-span-2 flex md:flex-col items-center md:items-start gap-2 md:gap-1 text-xs">
-            <span class="font-mono text-muted">${item.year}</span>
-            <span class="px-2 py-0.5 bg-stonebg text-accent tracking-wideish text-[11px] rounded-sm">${item.category}</span>
-          </div>
-          <div class="md:col-span-7 space-y-2">
-            <h3 class="font-serif text-lg md:text-xl text-ink group-hover:text-accent transition-colors leading-snug">${item.title}</h3>
-            <p class="text-xs md:text-sm text-muted font-light leading-relaxed">${item.summary}</p>
-          </div>
-          <div class="md:col-span-3 flex md:flex-col md:items-end justify-between md:justify-center gap-2 pt-2 md:pt-0">
-            <span class="text-xs tracking-wideish text-ink border border-borderline bg-surface px-3 py-1 rounded-sm">${item.result}</span>
-            <span class="text-[11px] text-muted group-hover:text-ink transition-colors">閱讀解析 →</span>
-          </div>
-        </article>
+      dropdown.innerHTML = tags.map(tag => `
+        <button type="button" data-nav-essay="${tag}" class="w-full text-left px-4 py-2 ${tag === activeEssayFilter ? 'text-ink' : 'text-muted'} hover:text-ink hover:bg-stonebg transition-colors">
+          ${tag === '全部' ? '全部觀點' : tag}
+        </button>
       `).join('');
 
-      document.querySelectorAll('.case-row').forEach(el => {
-        el.addEventListener('click', () => {
-          const found = casesData.find(c => c.id === el.dataset.caseId);
-          if (found) openCaseReader(found);
+      group.innerHTML = tags.map(tag => {
+        const isActive = tag === activeEssayFilter;
+        return `
+          <button type="button" data-essay-filter="${tag}" class="essay-filter-btn px-3.5 py-1.5 text-xs tracking-wideish border rounded-sm transition-colors ${isActive ? 'border-ink bg-ink text-surface' : 'border-borderline bg-surface text-muted hover:text-ink hover:border-ink/40'}">
+            ${tag}
+          </button>
+        `;
+      }).join('');
+
+      dropdown.querySelectorAll('[data-nav-essay]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeEssayFilter = btn.dataset.navEssay;
+          buildEssayFilters();
+          renderEssays();
+          document.getElementById('essays').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      group.querySelectorAll('.essay-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeEssayFilter = btn.dataset.essayFilter;
+          buildEssayFilters();
+          renderEssays();
         });
       });
     }
 
+    function renderCases() {
+      const container = document.getElementById('caseListContainer');
+      const q = searchKeyword.trim().toLowerCase();
+      const filtered = casesData.filter(c => {
+        const catOk = activeCaseFilter === '全部' || c.category === activeCaseFilter;
+        return catOk && matchesSearch(c, q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="py-12 text-center text-sm text-muted">目前找不到符合條件的勝訴案例。</div>`;
+        return 0;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <a href="post.html?type=case&id=${encodeURIComponent(item.id)}" class="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 py-7 md:py-8 hover:bg-surface/80 px-2 md:px-4 -mx-2 md:-mx-4 transition-colors block">
+          <div class="md:col-span-2 flex md:flex-col items-center md:items-start gap-2 md:gap-1 text-xs">
+            <span class="font-mono text-muted">${item.year || ''}</span>
+            <span class="px-2 py-0.5 bg-stonebg text-accent tracking-wideish text-[11px] rounded-sm">${item.category || ''}</span>
+          </div>
+          <div class="md:col-span-7 space-y-2">
+            <h3 class="font-serif text-lg md:text-xl text-ink group-hover:text-accent transition-colors leading-snug">${item.title}</h3>
+            <p class="text-xs md:text-sm text-muted font-light leading-relaxed">${item.summary || ''}</p>
+          </div>
+          <div class="md:col-span-3 flex md:flex-col md:items-end justify-between md:justify-center gap-2 pt-2 md:pt-0">
+            <span class="text-xs tracking-wideish text-ink border border-borderline bg-surface px-3 py-1 rounded-sm">${item.result || ''}</span>
+            <span class="text-[11px] text-muted group-hover:text-ink transition-colors">閱讀解析 →</span>
+          </div>
+        </a>
+      `).join('');
+      return filtered.length;
+    }
+
     function renderEssays() {
       const container = document.getElementById('essayListContainer');
-      container.innerHTML = essaysData.map(item => `
-        <article data-essay-id="${item.id}" class="essay-card group bg-surface border border-borderline p-7 md:p-9 cursor-pointer hover:border-accent/50 transition-colors flex flex-col justify-between gap-6 rounded-sm">
+      const q = searchKeyword.trim().toLowerCase();
+      const filtered = essaysData.filter(e => {
+        const tagOk = activeEssayFilter === '全部' || e.tag === activeEssayFilter;
+        return tagOk && matchesSearch(e, q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-muted border border-borderline bg-surface rounded-sm">目前找不到符合條件的法律觀點文章。</div>`;
+        return 0;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <a href="post.html?type=essay&id=${encodeURIComponent(item.id)}" class="group bg-surface border border-borderline p-7 md:p-9 hover:border-accent/50 transition-colors flex flex-col justify-between gap-6 rounded-sm">
           <div class="space-y-4">
             <div class="flex items-center justify-between text-[11px] tracking-architect text-muted uppercase">
               <span>${item.tag || '法律觀點'}</span>
-              <span class="font-mono">${item.date}</span>
+              <span class="font-mono">${item.date || ''}</span>
             </div>
             <h3 class="font-serif text-lg md:text-xl text-ink group-hover:text-accent transition-colors leading-snug">${item.title}</h3>
-            <p class="text-xs md:text-sm text-muted font-light leading-relaxed">${item.summary}</p>
+            <p class="text-xs md:text-sm text-muted font-light leading-relaxed">${item.summary || ''}</p>
           </div>
           <div class="pt-4 border-t border-borderline/70 flex items-center justify-between text-xs text-muted group-hover:text-ink transition-colors">
             <span>閱讀全文</span>
             <span>→</span>
           </div>
-        </article>
+        </a>
       `).join('');
+      return filtered.length;
+    }
 
-      document.querySelectorAll('.essay-card').forEach(el => {
-        el.addEventListener('click', () => {
-          const found = essaysData.find(e => e.id === el.dataset.essayId);
-          if (found) openEssayReader(found);
-        });
+    function refreshAll() {
+      const caseCount = renderCases();
+      const essayCount = renderEssays();
+      const q = searchKeyword.trim();
+      const banner = document.getElementById('searchStatusBanner');
+      const bannerText = document.getElementById('searchStatusText');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      if (q) {
+        banner.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+        bannerText.textContent = `搜尋「${q}」：找到 ${caseCount} 篇勝訴實績、${essayCount} 篇法律觀點`;
+      } else {
+        banner.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    // 導覽列「勝訴實績」下拉選單事件
+    document.querySelectorAll('[data-nav-case]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCaseFilter = btn.dataset.navCase;
+        syncCaseFilterButtons();
+        refreshAll();
+        document.getElementById('cases').scrollIntoView({ behavior: 'smooth' });
       });
-    }
-
-    const readerModal = document.getElementById('readerModal');
-    const readerContent = document.getElementById('readerContent');
-    const readerMetaLabel = document.getElementById('readerMetaLabel');
-
-    function openCaseReader(item) {
-      readerMetaLabel.textContent = `CASE ANALYSIS · ${item.year} · ${item.category}`;
-      const issuesHtml = Array.isArray(item.issues) && item.issues.length > 0
-        ? `<ol class="list-decimal list-inside space-y-2 text-sm md:text-base text-ink/90 leading-relaxed">${item.issues.map(i => `<li>${i}</li>`).join('')}</ol>`
-        : `<p class="text-sm md:text-base text-ink/90 leading-relaxed">${item.issue || '—'}</p>`;
-
-      readerContent.innerHTML = `
-        <header class="space-y-4 pb-8 border-b border-borderline">
-          <h1 class="font-serif text-2xl md:text-3xl leading-[1.4] text-ink">${item.title}</h1>
-          <div class="bg-surface border border-borderline p-5 md:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm rounded-sm">
-            <div><span class="text-muted block mb-0.5 text-[11px] tracking-architect uppercase">案件類型</span><span class="text-ink">${item.category}</span></div>
-            <div><span class="text-muted block mb-0.5 text-[11px] tracking-architect uppercase">辦理結果</span><span class="text-ink font-medium">${item.result}</span></div>
-            <div><span class="text-muted block mb-0.5 text-[11px] tracking-architect uppercase">裁判法院</span><span class="text-ink">${item.court || '臺灣某地方法院（去識別化）'}</span></div>
-            <div><span class="text-muted block mb-0.5 text-[11px] tracking-architect uppercase">核心爭點</span><span class="text-ink">${item.issue || '詳見內文分析'}</span></div>
-          </div>
-        </header>
-        ${renderPostImage(item)}
-        <section class="space-y-3">
-          <h2 class="font-serif text-lg text-ink">一、案件背景與當事人的困境</h2>
-          <p class="text-sm md:text-base text-ink/85 leading-[1.9] font-light whitespace-pre-line">${item.background}</p>
-        </section>
-        ${item.issues ? `<section class="space-y-3"><h2 class="font-serif text-lg text-ink">二、本案的核心法律爭點</h2>${issuesHtml}</section>` : ''}
-        ${item.strategy ? `<section class="space-y-3"><h2 class="font-serif text-lg text-ink">三、律師的訴訟策略與攻防重點</h2><p class="text-sm md:text-base text-ink/85 leading-[1.9] font-light whitespace-pre-line">${item.strategy}</p></section>` : ''}
-        ${item.quote || item.outcome ? `
-        <section class="space-y-4">
-          <h2 class="font-serif text-lg text-ink">四、法院見解與判決結果</h2>
-          ${item.quote ? `<blockquote class="border-l-2 border-accent pl-5 py-1 font-serif text-base md:text-lg text-ink leading-[1.8] bg-surface/60">${item.quote}</blockquote>` : ''}
-          ${item.outcome ? `<p class="text-sm md:text-base text-ink/85 leading-[1.9] font-light">${item.outcome}</p>` : ''}
-        </section>` : ''}
-        ${item.takeaway ? `<section class="space-y-3 bg-stonebg/60 p-6 border border-borderline rounded-sm"><h2 class="font-serif text-base text-ink">五、給讀者的實務提醒（Takeaway）</h2><p class="text-sm text-ink/85 leading-[1.85] font-light">${item.takeaway}</p></section>` : ''}
-        <footer class="pt-8 border-t border-borderline text-xs text-muted leading-relaxed">
-          本文為個案判決解析，已進行去識別化處理（姓名、編號與特定識別資訊皆已隱匿或調整）。因每個案件之具體事實與證據完整度皆有差異，法院認定結果亦會有所不同，實際法律問題仍建議攜帶相關資料與律師進行一對一諮詢。
-        </footer>
-      `;
-      readerModal.classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
-
-    function openEssayReader(item) {
-      readerMetaLabel.textContent = `LEGAL PERSPECTIVE · ${item.date} · ${item.tag || '法律隨筆'}`;
-      readerContent.innerHTML = `
-        <header class="space-y-3 pb-8 border-b border-borderline">
-          <h1 class="font-serif text-2xl md:text-3xl leading-[1.4] text-ink">${item.title}</h1>
-          <p class="text-xs text-muted font-mono">${item.date} · 李安傑律師</p>
-        </header>
-        ${renderPostImage(item)}
-        <div class="text-sm md:text-base text-ink/85 leading-[2] font-light whitespace-pre-line">${item.content}</div>
-        <footer class="pt-8 border-t border-borderline text-xs text-muted leading-relaxed">
-          本文內容僅供一般法律觀念參考，不構成正式法律意見。如有個案需求，歡迎透過本頁聯絡資訊預約諮詢。
-        </footer>
-      `;
-      readerModal.classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
-
-    function closeReader() {
-      readerModal.classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
-
-    document.getElementById('closeReaderBtn').addEventListener('click', closeReader);
-    readerModal.addEventListener('click', (e) => {
-      if (e.target === readerModal) closeReader();
     });
 
+    // 區塊內篩選按鈕事件
     document.querySelectorAll('.filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
-        document.querySelectorAll('.filter-btn').forEach(b => {
-          b.classList.remove('bg-ink', 'text-surface', 'border-ink');
-          b.classList.add('bg-surface', 'text-muted', 'border-borderline');
-        });
-        btn.classList.add('bg-ink', 'text-surface', 'border-ink');
-        btn.classList.remove('bg-surface', 'text-muted', 'border-borderline');
-        renderCases();
+        activeCaseFilter = btn.dataset.filter;
+        syncCaseFilterButtons();
+        refreshAll();
       });
     });
 
+    // 搜尋列開關與輸入事件
+    const searchBarWrap = document.getElementById('searchBarWrap');
+    const searchInput = document.getElementById('globalSearchInput');
+
+    document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+      const willOpen = searchBarWrap.classList.contains('hidden');
+      searchBarWrap.classList.toggle('hidden');
+      if (willOpen) searchInput.focus();
+    });
+
+    document.getElementById('closeSearchBtn').addEventListener('click', () => {
+      searchBarWrap.classList.add('hidden');
+    });
+
+    function clearSearch() {
+      searchKeyword = '';
+      searchInput.value = '';
+      refreshAll();
+    }
+
+    document.getElementById('clearSearchBtn').addEventListener('click', clearSearch);
+    document.getElementById('bannerClearSearchBtn').addEventListener('click', clearSearch);
+
+    searchInput.addEventListener('input', (e) => {
+      searchKeyword = e.target.value;
+      refreshAll();
+    });
+
+    // 一鍵複製 Email
     document.getElementById('copyEmailBtn').addEventListener('click', () => {
       const emailText = document.getElementById('contactEmail').textContent;
       navigator.clipboard?.writeText(emailText).then(() => {
@@ -543,10 +638,11 @@
       });
     });
 
+    // 初始化
     window.addEventListener('DOMContentLoaded', () => {
       loadData();
-      renderCases();
-      renderEssays();
+      buildEssayFilters();
+      refreshAll();
     });
   </script>
 </body>
