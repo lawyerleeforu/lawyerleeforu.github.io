@@ -591,3 +591,139 @@
       const q = searchKeyword.trim().toLowerCase();
 
       const filtered = essaysData.filter(e => {
+        const itemTags = getEssayTags(e);
+        const tagOk = activeEssayFilter === '全部' || itemTags.includes(activeEssayFilter);
+        return tagOk && matchesSearch(e, q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="col-span-full py-12 text-center text-sm text-muted border border-borderline bg-surface rounded-sm">目前找不到符合條件的法律觀點文章。</div>`;
+        toggleWrap.classList.add('hidden');
+        return 0;
+      }
+
+      const shouldLimit = !q && activeEssayFilter === '全部' && !showAllEssays && filtered.length > DEFAULT_VISIBLE_LIMIT;
+      const visible = shouldLimit ? filtered.slice(0, DEFAULT_VISIBLE_LIMIT) : filtered;
+
+      container.innerHTML = visible.map(item => {
+        const itemTags = getEssayTags(item);
+        const tagsHtml = itemTags.length > 0
+          ? itemTags.map(t => `<span class="px-2 py-0.5 bg-stonebg text-accent rounded-sm">${t}</span>`).join('')
+          : `<span class="px-2 py-0.5 bg-stonebg text-accent rounded-sm">法律觀點</span>`;
+
+        return `
+        <a href="post.html?type=essay&id=${encodeURIComponent(item.id)}" class="group bg-surface border border-borderline p-7 md:p-9 hover:border-accent/50 transition-colors flex flex-col justify-between gap-6 rounded-sm">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3 text-[11px] tracking-architect text-muted uppercase">
+              <div class="flex flex-wrap gap-1.5">${tagsHtml}</div>
+              <span class="font-mono shrink-0">${item.date || ''}</span>
+            </div>
+            <h3 class="font-serif text-lg md:text-xl text-ink group-hover:text-accent transition-colors leading-snug">${item.title}</h3>
+            <p class="text-xs md:text-sm text-muted font-light leading-relaxed">${item.summary || ''}</p>
+          </div>
+          <div class="pt-4 border-t border-borderline/70 flex items-center justify-between text-xs text-muted group-hover:text-ink transition-colors">
+            <span>閱讀全文</span>
+            <span>→</span>
+          </div>
+        </a>
+        `;
+      }).join('');
+
+      if (!q && activeEssayFilter === '全部' && filtered.length > DEFAULT_VISIBLE_LIMIT) {
+        toggleWrap.classList.remove('hidden');
+        toggleBtn.textContent = showAllEssays
+          ? `收合為最新 ${DEFAULT_VISIBLE_LIMIT} 篇`
+          : `展開全部法律觀點（共 ${filtered.length} 篇）`;
+      } else {
+        toggleWrap.classList.add('hidden');
+      }
+
+      return filtered.length;
+    }
+
+    function refreshAll() {
+      const caseCount = renderCases();
+      const essayCount = renderEssays();
+      const q = searchKeyword.trim();
+      const banner = document.getElementById('searchStatusBanner');
+      const bannerText = document.getElementById('searchStatusText');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      if (q) {
+        banner.classList.remove('hidden');
+        clearBtn.classList.remove('hidden');
+        bannerText.textContent = `搜尋「${q}」：找到 ${caseCount} 篇勝訴實績、${essayCount} 篇法律觀點`;
+      } else {
+        banner.classList.add('hidden');
+        clearBtn.classList.add('hidden');
+      }
+    }
+
+    document.getElementById('toggleCasesBtn').addEventListener('click', () => {
+      showAllCases = !showAllCases;
+      refreshAll();
+    });
+
+    document.getElementById('toggleEssaysBtn').addEventListener('click', () => {
+      showAllEssays = !showAllEssays;
+      refreshAll();
+    });
+
+    // 搜尋列開關與輸入事件
+    const searchBarWrap = document.getElementById('searchBarWrap');
+    const searchInput = document.getElementById('globalSearchInput');
+
+    document.getElementById('toggleSearchBtn').addEventListener('click', () => {
+      const willOpen = searchBarWrap.classList.contains('hidden');
+      searchBarWrap.classList.toggle('hidden');
+      if (willOpen) searchInput.focus();
+    });
+
+    document.getElementById('closeSearchBtn').addEventListener('click', () => {
+      searchBarWrap.classList.add('hidden');
+    });
+
+    function clearSearch() {
+      searchKeyword = '';
+      searchInput.value = '';
+      refreshAll();
+    }
+
+    document.getElementById('clearSearchBtn').addEventListener('click', clearSearch);
+    document.getElementById('bannerClearSearchBtn').addEventListener('click', clearSearch);
+
+    searchInput.addEventListener('input', (e) => {
+      searchKeyword = e.target.value;
+      refreshAll();
+    });
+
+    // 一鍵複製 Email
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      const emailText = document.getElementById('contactEmail').textContent;
+      navigator.clipboard?.writeText(emailText).then(() => {
+        showToast('已複製聯絡 Email：' + emailText);
+      }).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = emailText;
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('已複製聯絡 Email：' + emailText);
+        } catch (err) {
+          showToast('複製失敗，請手動選取複製');
+        }
+        document.body.removeChild(textarea);
+      });
+    });
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      buildCaseFilters();
+      buildEssayFilters();
+      refreshAll();
+    });
+  </script>
+</body>
+</html>
