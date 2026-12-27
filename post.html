@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文章閱讀 ｜ 李安傑律師</title>
+  <meta id="metaDesc" name="description" content="李安傑律師個人網站：去識別化勝訴判決解析與實務法律觀點。" />
+  <meta name="robots" content="index, follow" />
+  <link id="canonicalLink" rel="canonical" href="https://lawyerleeforu.github.io/post.html" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            surface: '#FFFFFF',
+            borderline: '#E5E2DC',
+            ink: '#222222',
+            muted: '#6B6863',
+            accent: '#5C5346',
+            stonebg: '#F2EFEA',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+          },
+          letterSpacing: {
+            architect: '0.12em',
+            wideish: '0.06em',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { background-color: #FAF9F6; color: #222222; font-family: 'Noto Sans TC', sans-serif; }
+  </style>
+</head>
+<body class="bg-paper text-ink min-h-screen flex flex-col">
+
+  <header class="sticky top-0 z-40 w-full bg-paper/90 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-4xl mx-auto px-6 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-3">
+        <span class="font-serif text-lg tracking-wideish text-ink font-medium">李安傑律師</span>
+        <span class="hidden sm:inline text-borderline font-light">｜</span>
+        <span class="text-[11px] tracking-architect text-muted uppercase">ANGELO LEE, ATTORNEY AT LAW</span>
+      </a>
+      <a href="index.html#cases" class="text-xs tracking-wideish text-muted hover:text-ink border border-borderline px-3 py-1.5 rounded-sm transition-colors">
+        ← 返回列表
+      </a>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl w-full mx-auto px-6 py-12 md:py-16">
+    <div class="mb-6 flex items-center justify-between gap-4">
+      <span id="metaLabel" class="text-[11px] tracking-architect text-accent uppercase">ARTICLE</span>
+      <button id="copyLinkBtn" type="button" class="text-xs text-accent border border-borderline bg-surface px-3 py-1.5 rounded-sm hover:bg-stonebg transition-colors">
+        複製此篇連結
+      </button>
+    </div>
+    <article id="articleBody" class="bg-surface border border-borderline p-7 md:p-12 rounded-sm space-y-8">
+      <p class="text-sm text-muted">載入中...</p>
+    </article>
+  </main>
+
+  <footer class="border-t border-borderline bg-paper py-10">
+    <div class="max-w-4xl mx-auto px-6 text-xs text-muted space-y-1">
+      <p class="font-serif text-sm text-ink">李安傑律師 ｜ ANGELO LEE, ATTORNEY AT LAW</p>
+      <p>本網站所載案例解析與文章僅供一般法律知識參考，不構成正式法律意見。個案結果因事實與證據而異。</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 bg-ink text-surface text-xs tracking-wideish rounded-sm"></div>
+
+  <script src="posts.js"></script>
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function renderImage(item) {
+      if (!item.image) return '';
+      const cap = item.imageCaption
+        ? `<figcaption class="mt-2 text-xs text-muted font-light">${item.imageCaption}</figcaption>`
+        : '';
+      return `
+        <figure class="my-6 border border-borderline bg-paper p-3 rounded-sm">
+          <img src="${item.image}" alt="${item.title || '文章配圖'}" class="w-full max-h-[480px] object-contain mx-auto" loading="lazy" />
+          ${cap}
+        </figure>
+      `;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(location.search);
+      const type = params.get('type');
+      const id = params.get('id');
+
+      const cases = Array.isArray(window.POSTS_DATA?.cases) ? window.POSTS_DATA.cases : [];
+      const essays = Array.isArray(window.POSTS_DATA?.essays) ? window.POSTS_DATA.essays : [];
+
+      const item = type === 'essay'
+        ? essays.find(e => e.id === id)
+        : cases.find(c => c.id === id);
+
+      const container = document.getElementById('articleBody');
+      if (!item) {
+        container.innerHTML = `
+          <h1 class="font-serif text-2xl text-ink">找不到這篇文章</h1>
+          <p class="text-sm text-muted">可能尚未發布或網址有誤，請返回首頁重新選擇。</p>
+          <a href="index.html" class="inline-block text-xs text-accent underline">回到首頁</a>
+        `;
+        return;
+      }
+
+      document.title = `${item.title} ｜ 李安傑律師`;
+      if (item.summary) document.getElementById('metaDesc').setAttribute('content', item.summary);
+      const canonUrl = `${location.origin}${location.pathname}?type=${encodeURIComponent(type || 'case')}&id=${encodeURIComponent(item.id)}`;
+      document.getElementById('canonicalLink').setAttribute('href', canonUrl);
+
+      if (type === 'essay') {
+        document.getElementById('metaLabel').textContent = `LEGAL PERSPECTIVE · ${item.date || ''} · ${item.tag || '法律隨筆'}`;
+        container.innerHTML = `
+          <header class="space-y-3 pb-8 border-b border-borderline">
+            <h1 class="font-serif text-2xl md:text-3xl leading-[1.4] text-ink">${item.title}</h1>
+            <p class="text-xs text-muted font-mono">${item.date || ''} · 李安傑律師</p>
+          </header>
+          ${renderImage(item)}
+          <div class="text-sm md:text-base text-ink/85 leading-[2] font-light whitespace-pre-line">${item.content || ''}</div>
+        `;
+      } else {
+        document.getElementById('metaLabel').textContent = `CASE ANALYSIS · ${item.year || ''} · ${item.category || ''}`;
+        const issuesHtml = Array.isArray(item.issues) && item.issues.length > 0
+          ? `<ol class="list-decimal list-inside space-y-2 text-sm md:text-base text-ink/90 leading-relaxed">${item.issues.map(i => `<li>${i}</li>`).join('')}</ol>`
+          : `<p class="text-sm md:text-base text-ink/90 leading-relaxed">${item.issue || '—'}</p>`;
+
+        container.innerHTML = `
+          <header class="space-y-4 pb-8 border-b border-borderline">
+            <h1 class="font-serif text-2xl md:text-3xl leading-[1.4] text-ink">${item.title}</h1>
+            <div class="bg-paper border border-borderline p-5 md:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs md:text-sm rounded-sm">
+              <div><span class="text-muted block mb-0.5 text-[11px] tracking-architect uppercase">案件類型</span><span class="text-ink">${item.category || ''}</span></div>
+              <div><span class="text-muted block mb-0.5 text-[11px] tracking-architect uppercase">辦理結果</span><span class="text-ink font-medium">${item.result || ''}</span></div>
+              <div><span class="text-muted block mb-0.5 text-[11px] tracking-architect uppercase">裁判法院</span><span class="text-ink">${item.court || '臺灣某地方法院（去識別化）'}</span></div>
+              <div><span class="text-muted block mb-0.5 text-[11px] tracking-architect uppercase">核心爭點</span><span class="text-ink">${item.issue || '詳見內文分析'}</span></div>
+            </div>
+          </header>
+          ${renderImage(item)}
+          <section class="space-y-3">
+            <h2 class="font-serif text-lg text-ink">一、案件背景與當事人的困境</h2>
+            <p class="text-sm md:text-base text-ink/85 leading-[1.9] font-light whitespace-pre-line">${item.background || ''}</p>
+          </section>
+          ${item.issues ? `<section class="space-y-3"><h2 class="font-serif text-lg text-ink">二、本案的核心法律爭點</h2>${issuesHtml}</section>` : ''}
+          ${item.strategy ? `<section class="space-y-3"><h2 class="font-serif text-lg text-ink">三、律師的訴訟策略與攻防重點</h2><p class="text-sm md:text-base text-ink/85 leading-[1.9] font-light whitespace-pre-line">${item.strategy}</p></section>` : ''}
+          ${item.quote || item.outcome ? `
+          <section class="space-y-4">
+            <h2 class="font-serif text-lg text-ink">四、法院見解與判決結果</h2>
+            ${item.quote ? `<blockquote class="border-l-2 border-accent pl-5 py-1 font-serif text-base md:text-lg text-ink leading-[1.8] bg-paper/70">${item.quote}</blockquote>` : ''}
+            ${item.outcome ? `<p class="text-sm md:text-base text-ink/85 leading-[1.9] font-light">${item.outcome}</p>` : ''}
+          </section>` : ''}
+          ${item.takeaway ? `<section class="space-y-3 bg-stonebg/60 p-6 border border-borderline rounded-sm"><h2 class="font-serif text-base text-ink">五、給讀者的實務提醒（Takeaway）</h2><p class="text-sm text-ink/85 leading-[1.85] font-light">${item.takeaway}</p></section>` : ''}
+        `;
+      }
+
+      document.getElementById('copyLinkBtn').addEventListener('click', () => {
+        navigator.clipboard?.writeText(canonUrl).then(() => showToast('已複製文章連結'));
+      });
+    });
+  </script>
+</body>
+</html>
