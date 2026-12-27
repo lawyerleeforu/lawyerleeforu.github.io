@@ -129,7 +129,7 @@
           </div>
         </div>
 
-        <!-- 下拉選單：法律觀點（動態產生） -->
+        <!-- 下拉選單：法律觀點（動態產生，支援單一與多標籤） -->
         <div class="relative group py-2">
           <a href="#essays" class="inline-flex items-center gap-1 hover:text-ink transition-colors">
             <span>法律觀點</span>
@@ -175,4 +175,419 @@
 
     <!-- Hero 區塊 -->
     <section class="py-16 md:py-28 border-b border-borderline">
-      <div class="grid
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div class="lg:col-span-7 space-y-8">
+          <div class="flex items-center gap-3 text-xs tracking-architect text-accent uppercase">
+            <span class="w-8 h-[1px] bg-accent/60"></span>
+            <span>TAOYUAN, TAIWAN · 執業律師事務所</span>
+          </div>
+
+          <h1 class="font-serif text-3xl sm:text-4xl md:text-5xl leading-[1.4] tracking-wide text-ink font-normal">
+            在紛擾的事實中，<br />
+            釐清秩序與邊界。
+          </h1>
+
+          <p class="text-sm md:text-base leading-[1.9] text-muted max-w-xl font-light">
+            專注於民事訴訟、刑事辯護、消費爭議與財產紛爭。我們以克制而精準的法律分析，將複雜的案件結構化，陪伴當事人在不確定中找回穩定的判斷依據。
+          </p>
+
+          <div class="pt-4 flex flex-wrap items-center gap-5">
+            <a href="#cases" class="inline-flex items-center gap-3 px-6 py-3 bg-ink text-surface text-xs md:text-sm tracking-wideish hover:bg-accent transition-colors rounded-sm">
+              <span>瀏覽勝訴實績</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 border border-borderline text-xs md:text-sm tracking-wideish text-ink hover:bg-stonebg transition-colors rounded-sm">
+              <span>預約法律諮詢</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative aspect-[4/5] w-full max-w-sm mx-auto lg:ml-auto bg-[#EFECE6] border border-borderline overflow-hidden">
+            <svg viewBox="0 0 400 500" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="極簡建築光影意象">
+              <rect width="400" height="500" fill="#F0EDE7" />
+              <rect x="0" y="0" width="150" height="500" fill="#E6E2DA" />
+              <rect x="260" y="60" width="140" height="440" fill="#E8E4DC" />
+              <line x1="0" y1="166" x2="400" y2="166" stroke="#DCD8CF" stroke-width="1" />
+              <line x1="0" y1="332" x2="400" y2="332" stroke="#DCD8CF" stroke-width="1" />
+              <line x1="150" y1="0" x2="150" y2="500" stroke="#DCD8CF" stroke-width="1" />
+              <line x1="260" y1="0" x2="260" y2="500" stroke="#DCD8CF" stroke-width="1" />
+              <circle cx="45" cy="83" r="2.2" fill="#C9C3B8" />
+              <circle cx="120" cy="83" r="2.2" fill="#C9C3B8" />
+              <circle cx="45" cy="249" r="2.2" fill="#C9C3B8" />
+              <circle cx="120" cy="249" r="2.2" fill="#C9C3B8" />
+              <circle cx="45" cy="415" r="2.2" fill="#C9C3B8" />
+              <circle cx="120" cy="415" r="2.2" fill="#C9C3B8" />
+              <rect x="190" y="105" width="140" height="210" fill="#FAF9F6" stroke="#DCD8CF" stroke-width="1" />
+              <polygon points="190,105 330,105 260,315 190,315" fill="#EFECE6" opacity="0.55" />
+              <line x1="260" y1="140" x2="260" y2="280" stroke="#5C5346" stroke-width="0.8" opacity="0.7" />
+              <line x1="225" y1="190" x2="295" y2="190" stroke="#5C5346" stroke-width="0.8" opacity="0.7" />
+            </svg>
+            <div class="light-beam pointer-events-none absolute inset-y-0 left-1/4 w-24 bg-white/35"></div>
+            <div class="absolute bottom-5 left-5 right-5 flex justify-between items-center text-[10px] tracking-architect text-muted uppercase">
+              <span>FIG. 01 — ORDER</span>
+              <span>SPACE &amp; LAW</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 勝訴實績與判決解析 -->
+    <section id="cases" class="py-20 md:py-28 border-b border-borderline scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3">
+          <p class="text-xs tracking-architect text-accent uppercase">Selected Cases · 01</p>
+          <h2 class="font-serif text-2xl md:text-3xl tracking-wide text-ink font-normal">勝訴實績與判決解析</h2>
+          <p class="text-sm text-muted font-light">所有案例皆已完成去識別化處理，點擊任一條目即可開啟獨立閱讀頁。</p>
+        </div>
+
+        <div id="caseFilterGroup" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div class="hidden md:grid grid-cols-12 gap-6 pb-3 border-b border-ink/20 text-[11px] tracking-architect text-muted uppercase">
+        <div class="col-span-2">年度 / 類別</div>
+        <div class="col-span-7">案件標題與摘要</div>
+        <div class="col-span-3 text-right">辦理結果</div>
+      </div>
+
+      <div id="caseListContainer" class="divide-y divide-borderline border-b border-borderline"></div>
+      <div id="caseToggleWrap" class="mt-6 flex justify-center hidden">
+        <button id="toggleCasesBtn" type="button" class="px-5 py-2.5 text-xs tracking-wideish border border-borderline bg-surface text-ink hover:bg-stonebg rounded-sm transition-colors"></button>
+      </div>
+    </section>
+
+    <!-- 法律觀點與隨筆 -->
+    <section id="essays" class="py-20 md:py-28 border-b border-borderline scroll-mt-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="space-y-3">
+          <p class="text-xs tracking-architect text-accent uppercase">Legal Perspectives · 02</p>
+          <h2 class="font-serif text-2xl md:text-3xl tracking-wide text-ink font-normal">法律觀點與隨筆</h2>
+          <p class="text-sm text-muted font-light">從日常實務出發，探討契約細節、程序正義與風險預防。</p>
+        </div>
+        <div id="essayFilterGroup" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="essayListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+      <div id="essayToggleWrap" class="mt-8 flex justify-center hidden">
+        <button id="toggleEssaysBtn" type="button" class="px-5 py-2.5 text-xs tracking-wideish border border-borderline bg-surface text-ink hover:bg-stonebg rounded-sm transition-colors"></button>
+      </div>
+    </section>
+
+    <!-- 關於律師 -->
+    <section id="about" class="py-20 md:py-28 border-b border-borderline scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-4 space-y-3">
+          <p class="text-xs tracking-architect text-accent uppercase">Profile · 03</p>
+          <h2 class="font-serif text-2xl md:text-3xl tracking-wide text-ink font-normal">關於律師</h2>
+          <p class="text-xs tracking-wideish text-muted pt-1">李安傑律師 ｜ 桃園執業律師</p>
+        </div>
+
+        <div class="lg:col-span-8 space-y-8">
+          <p class="font-serif text-lg md:text-xl leading-[1.85] text-ink font-normal">
+            「好的訴訟策略，不在於聲量大小，而在於能否在紛亂的事實中，為法官勾勒出一條清晰且無法推翻的邏輯路徑。」
+          </p>
+          <div class="space-y-4 text-sm md:text-base leading-[1.9] text-muted font-light">
+            <p>長期執業於桃園與雙北地區，擅長處理各類民事財產糾紛、侵權損害賠償、契約與消費爭議，以及刑事偵查辯護與告訴代理。</p>
+            <p>面對案件時，重視前期的事實還原與證據盤點，協助當事人在訴訟啟動前即能冷靜評估風險、成本與預期結果，避免盲目興訟或錯失關鍵防禦時機。</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-borderline">
+            <div class="space-y-1.5">
+              <p class="text-xs tracking-architect text-accent uppercase">Civil Litigation</p>
+              <p class="text-sm font-medium text-ink">民事與財產訴訟</p>
+              <p class="text-xs text-muted leading-relaxed">損害賠償、車禍抗辯、借貸與不動產返還紛爭。</p>
+            </div>
+            <div class="space-y-1.5">
+              <p class="text-xs tracking-architect text-accent uppercase">Criminal Defense</p>
+              <p class="text-sm font-medium text-ink">刑事辯護與代理</p>
+              <p class="text-xs text-muted leading-relaxed">警詢偵查陪同、不起訴辯護、妨害名譽與詐欺案件。</p>
+            </div>
+            <div class="space-y-1.5">
+              <p class="text-xs tracking-architect text-accent uppercase">Contract &amp; Consumer</p>
+              <p class="text-sm font-medium text-ink">契約與消費爭議</p>
+              <p class="text-xs text-muted leading-relaxed">買賣瑕疵擔保、裝潢承攬糾紛、存證信函撰擬。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 聯絡諮詢 -->
+    <section id="contact" class="py-20 md:py-28 scroll-mt-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        <div class="lg:col-span-4 space-y-3">
+          <p class="text-xs tracking-architect text-accent uppercase">Consultation · 04</p>
+          <h2 class="font-serif text-2xl md:text-3xl tracking-wide text-ink font-normal">聯絡與諮詢須知</h2>
+          <p class="text-sm text-muted font-light leading-relaxed">為確保每位當事人皆能獲得充分的案件評估時間，法律諮詢全面採預約制。</p>
+        </div>
+
+        <div class="lg:col-span-8 bg-surface border border-borderline p-8 md:p-10 rounded-sm">
+          <div class="divide-y divide-borderline text-sm">
+            <div class="pb-6 grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <span class="sm:col-span-4 text-xs tracking-architect text-muted uppercase">事務所地區</span>
+              <span class="sm:col-span-8 text-ink">桃園市桃園區（詳細門牌於預約確認後提供）</span>
+            </div>
+
+            <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <span class="sm:col-span-4 text-xs tracking-architect text-muted uppercase">電子郵件</span>
+              <div class="sm:col-span-8 flex flex-wrap items-center gap-3">
+                <span id="contactEmail" class="text-ink font-mono text-xs md:text-sm">contact@angelolee-law.tw</span>
+                <button id="copyEmailBtn" type="button" class="px-2.5 py-1 text-[11px] border border-borderline text-accent hover:bg-stonebg transition-colors rounded-sm">
+                  複製 Email
+                </button>
+              </div>
+            </div>
+
+            <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <span class="sm:col-span-4 text-xs tracking-architect text-muted uppercase">預約管道</span>
+              <div class="sm:col-span-8 space-y-1 text-ink">
+                <p>電話：03-300-0000（平日 09:30 – 17:30）</p>
+                <p class="text-muted text-xs">LINE 官方帳號：@angelolee.law（請提供簡要案情與希望時段）</p>
+              </div>
+            </div>
+
+            <div class="pt-6 grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <span class="sm:col-span-4 text-xs tracking-architect text-muted uppercase">收費透明度原則</span>
+              <span class="sm:col-span-8 text-muted leading-relaxed">
+                初次法律諮詢依時段計費，若後續正式委任訴訟案件，諮詢費用得全額折抵委任報酬。所有費用結構皆於委任前明確書面說明。
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-borderline bg-paper py-12">
+    <div class="max-w-6xl mx-auto px-6 md:px-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+      <div class="space-y-1.5">
+        <p class="font-serif text-sm text-ink">李安傑律師 ｜ ANGELO LEE, ATTORNEY AT LAW</p>
+        <p class="text-xs text-muted font-light">本網站所載案例解析與文章僅供一般法律知識參考，不構成正式法律意見。個案結果因事實與證據而異。</p>
+      </div>
+      <div class="flex items-center gap-4 text-xs text-muted">
+        <span>© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 bg-ink text-surface text-xs tracking-wideish rounded-sm shadow-sm"></div>
+
+  <!-- 載入外部文章資料庫 -->
+  <script src="posts.js"></script>
+
+  <script>
+    const STORAGE_KEY_CASES = 'angelolee_cases_v1';
+    const STORAGE_KEY_ESSAYS = 'angelolee_essays_v1';
+    const DEFAULT_VISIBLE_LIMIT = 4;
+    const DEFAULT_CASE_CATEGORIES = ['民事侵權', '刑事辯護', '契約/消費糾紛'];
+
+    let casesData = [];
+    let essaysData = [];
+    let activeCaseFilter = '全部';
+    let activeEssayFilter = '全部';
+    let searchKeyword = '';
+    let showAllCases = false;
+    let showAllEssays = false;
+
+    function mergeById(primary, secondary) {
+      const seen = new Set(primary.map(item => item.id));
+      return [...primary, ...secondary.filter(item => !seen.has(item.id))];
+    }
+
+    function getEssayTags(item) {
+      if (Array.isArray(item.tags) && item.tags.length > 0) {
+        return item.tags.map(t => String(t).trim()).filter(Boolean);
+      }
+      return item.tag ? [String(item.tag).trim()].filter(Boolean) : [];
+    }
+
+    function loadData() {
+      const remoteCases = Array.isArray(window.POSTS_DATA?.cases) ? window.POSTS_DATA.cases : [];
+      const remoteEssays = Array.isArray(window.POSTS_DATA?.essays) ? window.POSTS_DATA.essays : [];
+
+      let localCases = [];
+      let localEssays = [];
+      try {
+        localCases = JSON.parse(localStorage.getItem(STORAGE_KEY_CASES) || '[]');
+        localEssays = JSON.parse(localStorage.getItem(STORAGE_KEY_ESSAYS) || '[]');
+      } catch (e) {
+        localCases = [];
+        localEssays = [];
+      }
+
+      casesData = mergeById(remoteCases, localCases);
+      essaysData = mergeById(remoteEssays, localEssays);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    }
+
+    function matchesSearch(item, q) {
+      if (!q) return true;
+      const hay = [
+        item.title,
+        item.summary,
+        item.category,
+        ...getEssayTags(item),
+        item.result,
+        item.issue,
+        item.court,
+        item.background,
+        item.strategy,
+        item.content
+      ].filter(Boolean).join(' ').toLowerCase();
+      return hay.includes(q);
+    }
+
+    function buildCaseFilters() {
+      const dataCats = casesData.map(c => c.category).filter(Boolean);
+      const categories = ['全部', ...new Set([...DEFAULT_CASE_CATEGORIES, ...dataCats])];
+
+      const dropdown = document.getElementById('navCaseDropdown');
+      const group = document.getElementById('caseFilterGroup');
+
+      if (dropdown) {
+        dropdown.innerHTML = categories.map(cat => `
+          <button type="button" data-nav-case="${cat}" class="w-full text-left px-4 py-2 ${cat === activeCaseFilter ? 'text-ink' : 'text-muted'} hover:text-ink hover:bg-stonebg transition-colors">
+            ${cat === '全部' ? '全部實績' : cat}
+          </button>
+        `).join('');
+
+        dropdown.querySelectorAll('[data-nav-case]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCaseFilter = btn.dataset.navCase;
+            showAllCases = false;
+            buildCaseFilters();
+            refreshAll();
+            document.getElementById('cases').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      if (group) {
+        group.innerHTML = categories.map(cat => {
+          const isActive = cat === activeCaseFilter;
+          return `
+            <button type="button" data-filter="${cat}" class="filter-btn px-3.5 py-1.5 text-xs tracking-wideish border rounded-sm transition-colors ${isActive ? 'border-ink bg-ink text-surface' : 'border-borderline bg-surface text-muted hover:text-ink hover:border-ink/40'}">
+              ${cat}
+            </button>
+          `;
+        }).join('');
+
+        group.querySelectorAll('.filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeCaseFilter = btn.dataset.filter;
+            showAllCases = false;
+            buildCaseFilters();
+            refreshAll();
+          });
+        });
+      }
+    }
+
+    function buildEssayFilters() {
+      const allTags = essaysData.flatMap(e => getEssayTags(e));
+      const tags = ['全部', ...new Set(allTags)];
+      const dropdown = document.getElementById('navEssayDropdown');
+      const group = document.getElementById('essayFilterGroup');
+
+      if (dropdown) {
+        dropdown.innerHTML = tags.map(tag => `
+          <button type="button" data-nav-essay="${tag}" class="w-full text-left px-4 py-2 ${tag === activeEssayFilter ? 'text-ink' : 'text-muted'} hover:text-ink hover:bg-stonebg transition-colors">
+            ${tag === '全部' ? '全部觀點' : tag}
+          </button>
+        `).join('');
+
+        dropdown.querySelectorAll('[data-nav-essay]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeEssayFilter = btn.dataset.navEssay;
+            showAllEssays = false;
+            buildEssayFilters();
+            refreshAll();
+            document.getElementById('essays').scrollIntoView({ behavior: 'smooth' });
+          });
+        });
+      }
+
+      if (group) {
+        group.innerHTML = tags.map(tag => {
+          const isActive = tag === activeEssayFilter;
+          return `
+            <button type="button" data-essay-filter="${tag}" class="essay-filter-btn px-3.5 py-1.5 text-xs tracking-wideish border rounded-sm transition-colors ${isActive ? 'border-ink bg-ink text-surface' : 'border-borderline bg-surface text-muted hover:text-ink hover:border-ink/40'}">
+              ${tag}
+            </button>
+          `;
+        }).join('');
+
+        group.querySelectorAll('.essay-filter-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            activeEssayFilter = btn.dataset.essayFilter;
+            showAllEssays = false;
+            buildEssayFilters();
+            refreshAll();
+          });
+        });
+      }
+    }
+
+    function renderCases() {
+      const container = document.getElementById('caseListContainer');
+      const toggleWrap = document.getElementById('caseToggleWrap');
+      const toggleBtn = document.getElementById('toggleCasesBtn');
+      const q = searchKeyword.trim().toLowerCase();
+
+      const filtered = casesData.filter(c => {
+        const catOk = activeCaseFilter === '全部' || c.category === activeCaseFilter;
+        return catOk && matchesSearch(c, q);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="py-12 text-center text-sm text-muted">目前找不到符合條件的勝訴案例。</div>`;
+        toggleWrap.classList.add('hidden');
+        return 0;
+      }
+
+      const shouldLimit = !q && activeCaseFilter === '全部' && !showAllCases && filtered.length > DEFAULT_VISIBLE_LIMIT;
+      const visible = shouldLimit ? filtered.slice(0, DEFAULT_VISIBLE_LIMIT) : filtered;
+
+      container.innerHTML = visible.map(item => `
+        <a href="post.html?type=case&id=${encodeURIComponent(item.id)}" class="group grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 py-7 md:py-8 hover:bg-surface/80 px-2 md:px-4 -mx-2 md:-mx-4 transition-colors block">
+          <div class="md:col-span-2 flex md:flex-col items-center md:items-start gap-2 md:gap-1 text-xs">
+            <span class="font-mono text-muted">${item.year || ''}</span>
+            <span class="px-2 py-0.5 bg-stonebg text-accent tracking-wideish text-[11px] rounded-sm">${item.category || ''}</span>
+          </div>
+          <div class="md:col-span-7 space-y-2">
+            <h3 class="font-serif text-lg md:text-xl text-ink group-hover:text-accent transition-colors leading-snug">${item.title}</h3>
+            <p class="text-xs md:text-sm text-muted font-light leading-relaxed">${item.summary || ''}</p>
+          </div>
+          <div class="md:col-span-3 flex md:flex-col md:items-end justify-between md:justify-center gap-2 pt-2 md:pt-0">
+            <span class="text-xs tracking-wideish text-ink border border-borderline bg-surface px-3 py-1 rounded-sm">${item.result || ''}</span>
+            <span class="text-[11px] text-muted group-hover:text-ink transition-colors">閱讀解析 →</span>
+          </div>
+        </a>
+      `).join('');
+
+      if (!q && activeCaseFilter === '全部' && filtered.length > DEFAULT_VISIBLE_LIMIT) {
+        toggleWrap.classList.remove('hidden');
+        toggleBtn.textContent = showAllCases
+          ? `收合為最新 ${DEFAULT_VISIBLE_LIMIT} 筆`
+          : `展開全部勝訴實績（共 ${filtered.length} 筆）`;
+      } else {
+        toggleWrap.classList.add('hidden');
+      }
+
+      return filtered.length;
+    }
+
+    function renderEssays() {
+      const container = document.getElementById('essayListContainer');
+      const toggleWrap = document.getElementById('essayToggleWrap');
+      const toggleBtn = document.getElementById('toggleEssaysBtn');
+      const q = searchKeyword.trim().toLowerCase();
+
+      const filtered = essaysData.filter(e => {
