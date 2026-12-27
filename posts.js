@@ -79,6 +79,16 @@ window.POSTS_DATA = {
   ],
   "essays": [
     {
+      "id": "essay-1798341623101",
+      "date": "加圖test-2026.12",
+      "tag": "加圖test-法律觀點",
+      "title": "加圖test-",
+      "summary": "加圖test-",
+      "image": "images/egypt.webp",
+      "imageCaption": "加圖test-",
+      "content": "加圖test-"
+    },
+    {
       "id": "essay-1",
       "date": "2026.11",
       "tag": "契約與程序",
